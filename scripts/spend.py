@@ -21,7 +21,7 @@ USD_PER_M_INPUT = 0.10
 USD_PER_M_CACHED_INPUT = 0.01
 USD_PER_M_OUTPUT = 0.50
 # Files in results/ that hold no model usage of their own.
-AGGREGATES = {"spend.json", "planted.json", "score.json"}
+AGGREGATES = {"spend.json", "planted.json", "score.json", "review.json"}
 
 
 def price(input_tokens: int, cached_tokens: int, output_tokens: int) -> float:

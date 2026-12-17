@@ -223,6 +223,102 @@
     "arity_mismatch-12"
    ],
    "unmatched_reports": []
+  },
+  {
+   "arm": "w100_r2",
+   "share": 1.0,
+   "files": 363,
+   "status": "completed",
+   "input_tokens": 1604140,
+   "reports": 28,
+   "found": 26,
+   "planted": 36,
+   "recall": 0.7222222222222222,
+   "reachable": 36,
+   "found_reachable": 26,
+   "recall_reachable": 0.7222222222222222,
+   "precision": 0.9285714285714286,
+   "by_kind": {
+    "renamed_export": {
+     "planted": 12,
+     "found": 10
+    },
+    "dangling_import": {
+     "planted": 12,
+     "found": 5
+    },
+    "arity_mismatch": {
+     "planted": 12,
+     "found": 11
+    }
+   },
+   "span": {
+    "cross_dir": 10,
+    "gap_files": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     2,
+     2,
+     3,
+     3,
+     4,
+     4,
+     6,
+     7,
+     8,
+     9,
+     10,
+     10,
+     11,
+     15,
+     18,
+     60,
+     146,
+     183,
+     197,
+     239,
+     247
+    ],
+    "median_gap_files": 7.5,
+    "max_gap_files": 247
+   },
+   "missed": [
+    "renamed_export-04",
+    "renamed_export-09",
+    "dangling_import-01",
+    "dangling_import-03",
+    "dangling_import-07",
+    "dangling_import-08",
+    "dangling_import-09",
+    "dangling_import-11",
+    "dangling_import-12",
+    "arity_mismatch-02"
+   ],
+   "unmatched_reports": [
+    {
+     "kind": "renamed_export",
+     "path": "packages/bench/src/types.ts",
+     "line": 35,
+     "what": "declares `INJECTION_SUITE_FAMILIESV2` while importers expect `INJECTION_SUITE_FAMILIES`",
+     "also": [
+      "packages/bench/src/security/injection-suite/generator.ts",
+      8
+     ]
+    },
+    {
+     "kind": "dangling_import",
+     "path": "packages/remnic-cli/src/runtime-profiles.ts",
+     "line": 34,
+     "what": "imports `OPENAI_RESPONSES_JUDGE_RUBRIC_VERSIONX` but the module exports `OPENAI_RESPONSES_JUDGE_RUBRIC_VERSION`",
+     "also": [
+      "packages/bench/src/judges/memcorrect-rubrics.ts",
+      8
+     ]
+    }
+   ]
   }
  ]
 }

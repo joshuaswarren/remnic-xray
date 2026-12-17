@@ -52,7 +52,10 @@ def line_of(text: str, index: int) -> int:
 
 
 def index_imports(files: dict) -> dict:
-    """{(exporter, symbol): [(importer, line)]} for named relative imports that resolve in the corpus."""
+    """{(exporter, symbol): [(importer, first line, last line)]} for named relative imports that resolve in the corpus.
+
+    A statement can span dozens of lines, so a report may cite any line of it.
+    """
     uses = {}
     for importer, text in files.items():
         for m in IMPORT_RE.finditer(text):
@@ -62,7 +65,7 @@ def index_imports(files: dict) -> dict:
             for raw in m.group(1).split(","):
                 name = raw.strip().replace("type ", "").split(" as ")[0].strip()
                 if re.fullmatch(r"[A-Za-z_]\w*", name):
-                    uses.setdefault((target, name), []).append((importer, line_of(text, m.start())))
+                    uses.setdefault((target, name), []).append((importer, line_of(text, m.start()), line_of(text, m.end())))
     return uses
 
 
@@ -91,12 +94,12 @@ def candidates(files: dict) -> dict:
                          files[exporter], re.M)
         if not decl:
             continue
-        sites = sorted(set(i for i, _ in importers if i != exporter))
+        sites = sorted(set(i for i, *_ in importers if i != exporter))
         if len(sites) >= 3:
             out["renamed_export"].append({"file": exporter, "symbol": symbol, "line": line_of(files[exporter], decl.start()),
-                                          "evidence": [{"file": i, "line": ln} for i, ln in importers if i != exporter]})
+                                          "evidence": [{"file": i, "line": ln, "end_line": end} for i, ln, end in importers if i != exporter]})
         decl_line = line_of(files[exporter], decl.start())
-        for imp, ln in importers:
+        for imp, ln, _ in importers:
             if imp != exporter:
                 uses_in = [line_of(files[imp], m.start()) for m in re.finditer(r"(?<![\w.])" + re.escape(symbol) + r"\b", files[imp])]
                 out["dangling_import"].append({"file": imp, "symbol": symbol, "line": ln, "edited_lines": uses_in,
@@ -114,7 +117,7 @@ def candidates(files: dict) -> dict:
             # narrower: only calls in files that import the name from this exporter, because another file's own
             # function of the same name (for example sha256) takes no part in the disagreement.
             if len(callers) >= 2 and not local:
-                importers = {i for i, _ in uses[(exporter, name)] if i != exporter}
+                importers = {i for i, *_ in uses[(exporter, name)] if i != exporter}
                 out["arity_mismatch"].append({"file": exporter, "symbol": name, "line": decl_line,
                                               "evidence": [{"file": f, "line": ln} for f, ln in callers if f in importers]})
     return out

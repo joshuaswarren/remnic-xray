@@ -4,6 +4,7 @@
     python3 scripts/run.py --dry-run                         # sizes and worst-case cost, no call
     python3 scripts/run.py --confirm-spend --arm=w25         # one live call
     python3 scripts/run.py --confirm-spend --max-usd=0.60    # every arm without a result yet
+    python3 scripts/run.py --confirm-spend --arm=w100 --tag=r2   # a repeat of one arm: results/w100_r2.json
 
 A live call needs --confirm-spend. Before each call the worst case (input at the measured tokens per
 byte, output at max_output_tokens) plus everything already spent must stay under --max-usd, default 1.00;
@@ -62,6 +63,10 @@ def text_of(resp: dict) -> str:
     return "\n".join(parts)
 
 
+def stem(arm: str, tag: str) -> str:
+    return f"{arm}_{tag}" if tag else arm
+
+
 def worst_case_usd(prompt_bytes: int) -> float:
     return spend.price(int(prompt_bytes * TOKENS_PER_BYTE), 0, MAX_OUTPUT_TOKENS)
 
@@ -70,6 +75,7 @@ def main() -> None:
     dry = "--dry-run" in sys.argv
     confirmed = "--confirm-spend" in sys.argv
     wanted = [a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--arm=")]
+    tag = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--tag=")), "")
     cap = next((float(a.split("=", 1)[1]) for a in sys.argv[1:] if a.startswith("--max-usd=")), 1.00)
     _, planted, _ = pack.planted_corpus()
     arms = wanted or list(pack.SHARES)
@@ -92,15 +98,15 @@ def main() -> None:
             sys.exit(f"stopping before {arm}: spent ${spent:.2f} + worst case ${worst:.2f} is over the ${cap:.2f} cap")
         started = time.time()
         resp = call(key, prompt)
-        entry = {"arm": arm, "model": MODEL, "share": pack.SHARES[arm],
+        entry = {"arm": stem(arm, tag), "model": MODEL, "share": pack.SHARES[arm],
                  "paths": pack.window_paths(planted, pack.SHARES[arm]),
                  "prompt_sha256": hashlib.sha256(prompt.encode()).hexdigest(),
                  "max_output_tokens": MAX_OUTPUT_TOKENS, "reasoning_effort": EFFORT, "status": resp.get("status"),
                  "incomplete_details": resp.get("incomplete_details"), "seconds": round(time.time() - started),
                  "response": text_of(resp), "usage": resp.get("usage")}
-        (RESULTS / f"{arm}.json").write_text(json.dumps(entry, indent=1))
+        (RESULTS / f"{stem(arm, tag)}.json").write_text(json.dumps(entry, indent=1))
         spent = spend.ledger()["usd_at_list_price"]
-        print(f"{arm}: status={entry['status']} usage={json.dumps(entry['usage'])} in {entry['seconds']} s; "
+        print(f"{entry['arm']}: status={entry['status']} usage={json.dumps(entry['usage'])} in {entry['seconds']} s; "
               f"spent now ${spent:.2f}", flush=True)
 
 
