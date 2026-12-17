@@ -30,6 +30,12 @@
    "output_tokens": 29341,
    "usd": 0.175085
   },
+  "w100_r2.json": {
+   "input_tokens": 1604140,
+   "cached_tokens": 0,
+   "output_tokens": 42451,
+   "usd": 0.18164
+  },
   "w25.json": {
    "input_tokens": 413882,
    "cached_tokens": 24576,
@@ -43,10 +49,10 @@
    "usd": 0.083278
   }
  },
- "calls": 6,
- "input_tokens": 4501124,
+ "calls": 7,
+ "input_tokens": 6105264,
  "cached_tokens": 852224,
- "output_tokens": 390456,
- "total_tokens": 4891580,
- "usd_at_list_price": 0.5686
+ "output_tokens": 432907,
+ "total_tokens": 6538171,
+ "usd_at_list_price": 0.7503
 }

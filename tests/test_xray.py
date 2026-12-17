@@ -7,6 +7,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import pack  # noqa: E402
+import run  # noqa: E402
 import plant  # noqa: E402
 import score  # noqa: E402
 import spend  # noqa: E402
@@ -151,6 +152,16 @@ class Scoring(unittest.TestCase):
         too_far = [{"path": "lib.ts", "line": 10, "also": ["a.ts", 1 + near + 1]}]
         self.assertEqual(score.match(too_far, EDITS), ({}, [0]))
 
+    def test_an_import_statement_counts_on_every_line_it_spans(self):
+        edits = [{"id": "m", "kind": "renamed_export", "file": "lib.ts", "line": 10,
+                  "evidence": [{"file": "a.ts", "line": 100, "end_line": 140}]}]
+        inside = [{"path": "lib.ts", "line": 10, "also": ["a.ts", 137]}]
+        after = [{"path": "lib.ts", "line": 10, "also": ["a.ts", 140 + score.TOLERANCE]}]
+        before = [{"path": "lib.ts", "line": 10, "also": ["a.ts", 100 - score.TOLERANCE - 1]}]
+        self.assertEqual(score.match(inside, edits)[0], {"m": 0})
+        self.assertEqual(score.match(after, edits)[0], {"m": 0})
+        self.assertEqual(score.match(before, edits), ({}, [0]))
+
     def test_one_location_or_two_in_the_edited_file_is_not_a_hit(self):
         alone = [{"path": "lib.ts", "line": 10, "also": None}]
         self.assertEqual(score.match(alone, EDITS), ({}, [0]))
@@ -191,6 +202,17 @@ class Scoring(unittest.TestCase):
         self.assertEqual([u["path"] for u in s["unmatched_reports"]], ["q.ts"])
         self.assertEqual(s["by_kind"]["renamed_export"], {"planted": 1, "found": 1})
         self.assertEqual(s["span"], {"cross_dir": 0, "gap_files": [1], "median_gap_files": 1, "max_gap_files": 1})
+
+
+class Runner(unittest.TestCase):
+    def test_a_repeat_gets_its_own_result_file_and_the_first_run_keeps_its_name(self):
+        self.assertEqual(run.stem("w100", ""), "w100")
+        self.assertEqual(run.stem("w100", "r2"), "w100_r2")
+        self.assertIn("w100_r2", score.ARMS)
+
+    def test_the_worst_case_prices_the_input_and_the_whole_output_cap(self):
+        self.assertAlmostEqual(run.worst_case_usd(1_000_000),
+                               spend.price(int(1_000_000 * run.TOKENS_PER_BYTE), 0, run.MAX_OUTPUT_TOKENS))
 
 
 class Ledger(unittest.TestCase):

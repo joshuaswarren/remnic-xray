@@ -21,15 +21,23 @@ Demo video: [docs/media/demo.mp4](docs/media/demo.mp4). Screenshots: [recall](do
 | `w25` (25% of the bytes) | 67 | 413,882 | 0/36 | 0/0 | 0 | n/a |
 | `w50` (50% of the bytes) | 163 | 827,662 | no answer | no answer | no answer | no answer |
 | `w100` (the whole codebase) | 363 | 1,604,140 | 18/36 | 18/36 | 18 | 1.00 |
+| `w100_r2` (the same call, again) | 363 | 1,604,140 | 26/36 | 26/36 | 28 | 0.93 |
 
-- **The full 1.6M-token request found 18 of 36.** All 18 reports matched a planted defect. No false report.
-- By kind: renamed export 2 of 12, dangling import 8 of 12, arity mismatch 8 of 12.
+- **The full 1.6M-token request found 18 of 36 on the first run and 26 of 36 on the second.** The prompt and
+  the settings were identical. The spread is the model's own run-to-run variance. One run is not a score.
+- 15 defects were found in both runs, 3 only in the first, 11 only in the second, 7 in neither.
+- Precision is 1.00 and 0.93. Of the 28 reports in the second run, 26 matched a planted defect and 2 did not.
+  I read both against the source. Each one names a real planted defect but cites the wrong path, so each is
+  counted as a miss. Details are in `results/review.json` and on the page.
+- By kind, first run then second: renamed export 2 and 10 of 12, dangling import 8 and 5 of 12,
+  arity mismatch 8 and 11 of 12.
 - "Reachable" means the edited file and at least one file that shows the disagreement are both in the window.
   The 25% window could show none of the 36, so its 0 says nothing about the model. The full window could show all 36.
 - The 50% window returned **no answer, twice**. Both calls spent their whole output budget on reasoning:
   60,000 tokens, then 150,000. They are in the ledger. I did not try a third time.
-- 6 of the 18 hits pair two files in different directories. The median pair is 5.5 files apart in the prompt.
-  The farthest pair is 247 files apart. Most hits are close pairs. A retrieval system would find many of these.
+- In the first run, 6 of the 18 hits pair two files in different directories. The median pair is 5.5 files apart in the prompt
+  and the farthest is 247 files apart. In the second run, 10 of the 26 hits cross directories. The median pair is 7.5 files apart
+  and the farthest is 247 files apart. Most hits are close pairs. A retrieval system would find many of these.
   I did not run one, so I make no claim against it.
 
 ## How Savant is used
@@ -55,20 +63,21 @@ The three kinds of planted defect:
   seed, at a pinned Remnic commit (`f7cbd4a2fa1c43a082ce4e1e295a92e5dfeee015`). It writes every edit and the
   lines that show it to `results/planted.json`. CI rebuilds that file and fails on any difference.
 - **Scoring is mechanical.** `scripts/score.py` counts a report as a hit only when one of its two locations is
-  within 5 lines of an edited line and the other is within 5 lines of an evidence line in another file. A
-  report with one location, or two in the same file, is not a hit. The kind is not compared.
+  within 5 lines of an edited line and the other is within 5 lines of an evidence location in another file.
+  An import statement that spans many lines counts on every line it spans. A report with one location, or two
+  in the same file, is not a hit. The kind is not compared.
 - **A failure is reported as a failure.** The score covers every planted defect, not only the ones the model
-  found. Reports that match no plant are listed on the page and count against precision. There were none.
+  found. Reports that match no plant are listed on the page and count against precision.
 - **Every call is in the ledger.** `results/spend.json` prices each file in `results/` that holds usage.
 
 ## Spend
 
-6 live calls, 4,501,124 input tokens (852,224 cached), 390,456 output tokens, 4,891,580 tokens in total,
-**$0.57** at SubQ's list price ($0.10 per million input tokens, $0.01 cached, $0.50 output).
+7 live calls, 6,105,264 input tokens (852,224 cached), 432,907 output tokens, 6,538,171 tokens in total,
+**$0.75** at SubQ's list price ($0.10 per million input tokens, $0.01 cached, $0.50 output).
 The budget I set for this entry was $1.00. `scripts/run.py` refuses to start a call unless you pass
 `--confirm-spend`, and it stops before a call if the spend plus the worst case of that call would pass the cap.
 
-Four of the six calls did not produce a usable full-size result. They are kept in `results/`:
+Four of the seven calls did not produce a usable result. They are kept in `results/`:
 
 | File | What happened |
 |---|---|
@@ -77,13 +86,17 @@ Four of the six calls did not produce a usable full-size result. They are kept i
 | `incomplete_w50_cap60k.json` | 50% window, 60,000 output tokens, all reasoning, no answer. |
 | `w50.json` | 50% window, 150,000 output tokens, all reasoning, no answer. |
 
+I changed the scorer once more after the second full run. A correct report cited the last line of a 35-line
+import statement, 44 lines from the line I had stored for it. I now store the whole span of the statement.
+Rescoring both runs changed the second from 25 to 26 and left the first at 18.
+
 ## Limits
 
 - The edits are mechanical. Finding one takes comparison, not understanding.
-- One corpus, one seed, one call per window. I did not measure run-to-run variance.
+- One corpus and one seed. Two calls of the whole codebase, which already differ by 8 defects. I did not
+  measure the other windows more than once.
 - The windows are random samples of whole files. They are not a tuned retrieval system.
-- Recall at full size is 50%. Half of the planted defects were not reported. Exported types that are renamed
-  were the hardest: 2 of 12.
+- Recall at full size is 50% and 72%. Many planted defects were not reported in at least one run.
 - Reasoning effort was `low`, and the 50% window did not finish. I do not know whether a higher effort or a
   different prompt would fix that.
 
@@ -102,12 +115,12 @@ python3 scripts/contest_check.py
 ```
 
 A live call needs a SubQ key in `~/.config/subq/env` (mode 600) and `--confirm-spend`:
-`python3 scripts/run.py --confirm-spend --arm=w100`.
+`python3 scripts/run.py --confirm-spend --arm=w100`. Add `--tag=r2` to keep a repeat in its own file.
 
 ## Layout
 
 - `scripts/corpus.py`, `plant.py`, `pack.py`: the corpus, the planted defects, the prompt and the windows
 - `scripts/run.py`, `score.py`, `spend.py`: the guarded runner, the scorer and the ledger
 - `scripts/build_studio.py`, `contest_check.py`: the page and the pre-submission check
-- `results/`: planted defects, verbatim responses with usage, score, ledger
+- `results/`: planted defects, verbatim responses with usage, score, ledger, review notes
 - `docs/index.html`: the live page

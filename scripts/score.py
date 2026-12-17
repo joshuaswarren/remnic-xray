@@ -22,6 +22,7 @@ import statistics
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
 TOLERANCE = 5
+ARMS = ("w25", "w50", "w100", "w100_r2")
 REPORT_RE = re.compile(r"^\s*DEFECT\s+(\w+)\s+(\S+?):(\d+)\s*::\s*(.*?)(?:\s*::\s*also\s+(\S+?):(\d+))?\s*$")
 
 
@@ -40,11 +41,15 @@ def edited(edit: dict) -> list:
 
 
 def evidence(edit: dict) -> list:
-    return [(e["file"], e["line"]) for e in edit.get("evidence", [])]
+    return [(e["file"], e["line"], e.get("end_line", e["line"])) for e in edit.get("evidence", [])]
 
 
 def near(a: tuple, b: tuple) -> int:
-    return abs(a[1] - b[1]) if a[0] == b[0] else 10 ** 9
+    """Distance in lines from point a to location b, which is a line or a (file, first, last) range."""
+    if a[0] != b[0]:
+        return 10 ** 9
+    last = b[2] if len(b) > 2 else b[1]
+    return max(b[1] - a[1], a[1] - last, 0)
 
 
 def match(reports: list, edits: list) -> tuple:
@@ -112,7 +117,7 @@ def score_arm(arm: dict, edits: list) -> dict:
 def main() -> None:
     spec = json.loads((RESULTS / "planted.json").read_text())
     rows = []
-    for arm in ("w25", "w50", "w100"):
+    for arm in ARMS:
         path = RESULTS / f"{arm}.json"
         if path.exists():
             rows.append(score_arm(json.loads(path.read_text()), spec["edits"]))

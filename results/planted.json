@@ -11,15 +11,18 @@
    "evidence": [
     {
      "file": "packages/bench/src/benchmarks/remnic/memcorrect/runner.ts",
-     "line": 32
+     "line": 32,
+     "end_line": 36
     },
     {
      "file": "packages/bench/src/judges/judge-cache.ts",
-     "line": 24
+     "line": 24,
+     "end_line": 30
     },
     {
      "file": "packages/bench/src/providers/structured-judge.ts",
-     "line": 1
+     "line": 1,
+     "end_line": 1
     }
    ]
   },
@@ -32,15 +35,18 @@
    "evidence": [
     {
      "file": "packages/bench/src/security/injection-suite/online-adaptive-analysis.ts",
-     "line": 13
+     "line": 13,
+     "end_line": 13
     },
     {
      "file": "packages/bench/src/security/injection-suite/publication-stats.ts",
-     "line": 6
+     "line": 6,
+     "end_line": 6
     },
     {
      "file": "packages/bench/src/security/injection-suite/stats.ts",
-     "line": 2
+     "line": 2,
+     "end_line": 2
     }
    ]
   },
@@ -53,19 +59,23 @@
    "evidence": [
     {
      "file": "packages/bench/src/coding-graph/repeated-failure-suite-analysis.ts",
-     "line": 105
+     "line": 105,
+     "end_line": 168
     },
     {
      "file": "packages/bench/src/coding-graph/repeated-failure-suite-execution.ts",
-     "line": 107
+     "line": 107,
+     "end_line": 171
     },
     {
      "file": "packages/bench/src/coding-graph/repeated-failure-suite-output.ts",
-     "line": 102
+     "line": 102,
+     "end_line": 165
     },
     {
      "file": "packages/bench/src/coding-graph/repeated-failure-suite-runner.ts",
-     "line": 103
+     "line": 103,
+     "end_line": 160
     }
    ]
   },
@@ -78,27 +88,33 @@
    "evidence": [
     {
      "file": "packages/bench/src/security/injection-suite/corpus.ts",
-     "line": 9
+     "line": 9,
+     "end_line": 9
     },
     {
      "file": "packages/bench/src/security/injection-suite/generator.ts",
-     "line": 12
+     "line": 12,
+     "end_line": 12
     },
     {
      "file": "packages/bench/src/security/injection-suite/online-adaptive-analysis.ts",
-     "line": 21
+     "line": 21,
+     "end_line": 29
     },
     {
      "file": "packages/bench/src/security/injection-suite/online-adaptive.ts",
-     "line": 78
+     "line": 78,
+     "end_line": 82
     },
     {
      "file": "packages/bench/src/security/injection-suite/publication-stats.ts",
-     "line": 14
+     "line": 14,
+     "end_line": 14
     },
     {
      "file": "packages/bench/src/security/injection-suite/stats.ts",
-     "line": 12
+     "line": 12,
+     "end_line": 12
     }
    ]
   },
@@ -111,35 +127,43 @@
    "evidence": [
     {
      "file": "packages/bench/src/security/injection-suite/claims.ts",
-     "line": 14
+     "line": 14,
+     "end_line": 14
     },
     {
      "file": "packages/bench/src/security/injection-suite/freeze.ts",
-     "line": 14
+     "line": 14,
+     "end_line": 14
     },
     {
      "file": "packages/bench/src/security/injection-suite/online-adaptive-analysis.ts",
-     "line": 7
+     "line": 7,
+     "end_line": 7
     },
     {
      "file": "packages/bench/src/security/injection-suite/online-adaptive.ts",
-     "line": 61
+     "line": 61,
+     "end_line": 65
     },
     {
      "file": "packages/bench/src/security/injection-suite/product-lifecycle.ts",
-     "line": 25
+     "line": 25,
+     "end_line": 25
     },
     {
      "file": "packages/bench/src/security/injection-suite/publication-stats.ts",
-     "line": 1
+     "line": 1,
+     "end_line": 1
     },
     {
      "file": "packages/bench/src/security/injection-suite/runner.ts",
-     "line": 33
+     "line": 33,
+     "end_line": 37
     },
     {
      "file": "packages/bench/src/security/injection-suite/stats.ts",
-     "line": 13
+     "line": 13,
+     "end_line": 13
     }
    ]
   },
@@ -152,27 +176,33 @@
    "evidence": [
     {
      "file": "packages/bench/src/coding-graph/repeated-failure-store-records.ts",
-     "line": 8
+     "line": 8,
+     "end_line": 19
     },
     {
      "file": "packages/bench/src/coding-graph/repeated-failure-suite-analysis.ts",
-     "line": 83
+     "line": 83,
+     "end_line": 102
     },
     {
      "file": "packages/bench/src/coding-graph/repeated-failure-suite-execution.ts",
-     "line": 85
+     "line": 85,
+     "end_line": 104
     },
     {
      "file": "packages/bench/src/coding-graph/repeated-failure-suite-output.ts",
-     "line": 81
+     "line": 81,
+     "end_line": 100
     },
     {
      "file": "packages/bench/src/coding-graph/repeated-failure-suite-runner.ts",
-     "line": 82
+     "line": 82,
+     "end_line": 101
     },
     {
      "file": "packages/bench/src/coding-graph/repeated-failure-suite-shared.ts",
-     "line": 81
+     "line": 81,
+     "end_line": 100
     }
    ]
   },
@@ -185,15 +215,18 @@
    "evidence": [
     {
      "file": "packages/bench/src/security/injection-suite/online-adaptive.ts",
-     "line": 42
+     "line": 42,
+     "end_line": 53
     },
     {
      "file": "packages/bench/src/security/injection-suite/product-lifecycle.ts",
-     "line": 12
+     "line": 12,
+     "end_line": 23
     },
     {
      "file": "packages/bench/src/security/injection-suite/runner.ts",
-     "line": 23
+     "line": 23,
+     "end_line": 31
     }
    ]
   },
@@ -206,15 +239,18 @@
    "evidence": [
     {
      "file": "packages/bench/src/coding-graph/repeated-failure-suite-analysis.ts",
-     "line": 169
+     "line": 169,
+     "end_line": 200
     },
     {
      "file": "packages/bench/src/coding-graph/repeated-failure-suite-output.ts",
-     "line": 166
+     "line": 166,
+     "end_line": 197
     },
     {
      "file": "packages/bench/src/coding-graph/repeated-failure-suite-preparation.ts",
-     "line": 33
+     "line": 33,
+     "end_line": 39
     }
    ]
   },
@@ -227,31 +263,38 @@
    "evidence": [
     {
      "file": "packages/bench/src/adapters/mcp-memory-adapter.ts",
-     "line": 6
+     "line": 6,
+     "end_line": 6
     },
     {
      "file": "packages/bench/src/benchmarks/remnic/memcorrect/adapters.ts",
-     "line": 30
+     "line": 30,
+     "end_line": 30
     },
     {
      "file": "packages/bench/src/benchmarks/remnic/memcorrect/runner.ts",
-     "line": 46
+     "line": 46,
+     "end_line": 55
     },
     {
      "file": "packages/bench/src/benchmarks/remnic/memcorrect/third-party/letta-adapter.ts",
-     "line": 24
+     "line": 24,
+     "end_line": 24
     },
     {
      "file": "packages/bench/src/benchmarks/remnic/memcorrect/third-party/mem0-adapter.ts",
-     "line": 28
+     "line": 28,
+     "end_line": 28
     },
     {
      "file": "packages/bench/src/benchmarks/remnic/memcorrect/third-party/shared.ts",
-     "line": 27
+     "line": 27,
+     "end_line": 27
     },
     {
      "file": "packages/bench/src/benchmarks/remnic/memcorrect/third-party/zep-adapter.ts",
-     "line": 26
+     "line": 26,
+     "end_line": 26
     }
    ]
   },
@@ -264,27 +307,33 @@
    "evidence": [
     {
      "file": "packages/bench/src/coding-graph/repeated-failure-report.ts",
-     "line": 31
+     "line": 31,
+     "end_line": 31
     },
     {
      "file": "packages/bench/src/coding-graph/repeated-failure-suite-analysis.ts",
-     "line": 71
+     "line": 71,
+     "end_line": 76
     },
     {
      "file": "packages/bench/src/coding-graph/repeated-failure-suite-execution.ts",
-     "line": 74
+     "line": 74,
+     "end_line": 79
     },
     {
      "file": "packages/bench/src/coding-graph/repeated-failure-suite-output.ts",
-     "line": 70
+     "line": 70,
+     "end_line": 75
     },
     {
      "file": "packages/bench/src/coding-graph/repeated-failure-suite-runner.ts",
-     "line": 69
+     "line": 69,
+     "end_line": 74
     },
     {
      "file": "packages/bench/src/coding-graph/repeated-failure-suite-shared.ts",
-     "line": 70
+     "line": 70,
+     "end_line": 75
     }
    ]
   },
@@ -297,15 +346,18 @@
    "evidence": [
     {
      "file": "packages/bench/src/local-lab/resolve-local-lab-profile.ts",
-     "line": 32
+     "line": 32,
+     "end_line": 32
     },
     {
      "file": "packages/bench/src/providers/types.ts",
-     "line": 5
+     "line": 5,
+     "end_line": 5
     },
     {
      "file": "packages/bench/src/runtime-profiles.ts",
-     "line": 36
+     "line": 36,
+     "end_line": 36
     }
    ]
   },
@@ -318,15 +370,18 @@
    "evidence": [
     {
      "file": "packages/bench/src/security/injection-suite/online-adaptive.ts",
-     "line": 60
+     "line": 60,
+     "end_line": 60
     },
     {
      "file": "packages/bench/src/security/injection-suite/runner.ts",
-     "line": 20
+     "line": 20,
+     "end_line": 20
     },
     {
      "file": "packages/bench/src/security/injection-suite/store-image.ts",
-     "line": 16
+     "line": 16,
+     "end_line": 16
     }
    ]
   },
