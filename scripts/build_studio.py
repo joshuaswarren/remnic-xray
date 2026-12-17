@@ -116,6 +116,7 @@ svg{{width:100%;height:auto}}.grid{{stroke:var(--rule)}}.ax{{font:11px ui-monosp
 <div><b>{precisions}</b>precision of those runs</div>
 <div><b>{first["found"]}/{first["planted"]}</b>found in the {first["input_tokens"]:,}-token window, which could show {first["reachable"]} of them</div>
 <div><b>${ledger["usd_at_list_price"]:.2f}</b>total spend, {ledger["calls"]} calls</div></div>
+<p><img src="https://joshuaswarren.github.io/remnic-xray/media/result.png" alt="Recall against input tokens for each window" style="max-width:100%;border:1px solid var(--rule)"></p>
 <p>Same prompt and settings, so the gap between the runs is the model's own variance. Counts are mechanical. A report hits a defect only when it names both an edited line and a line in another file that shows the disagreement. The edits are made by a script from a fixed seed, so the answer key exists before the model reads anything.</p>
 <h2><span class="no">2</span>Recall by window</h2>
 {curve_svg(done)}
@@ -131,6 +132,9 @@ svg{{width:100%;height:auto}}.grid{{stroke:var(--rule)}}.ax{{font:11px ui-monosp
 <p>{ledger["calls"]} calls, {ledger["input_tokens"]:,} input tokens, {ledger["output_tokens"]:,} output tokens, ${ledger["usd_at_list_price"]:.2f} at the published list price. The ledger is <code>results/spend.json</code>. It includes the calls that failed or were replaced.</p>
 <h2><span class="no">6</span>Limits</h2>
 <p>The planted defects are mechanical edits, so finding one takes comparison, not understanding. One corpus, one seed, one call per window, reasoning effort set to low. The 50% window returned no answer twice: both calls spent their whole output cap on reasoning (60,000 tokens, then 150,000). Windows are random whole-file samples, not a retrieval system, so a window that holds the edited file and none of its other-file evidence cannot find the defect; the table counts those as "not in window". A rename-aware retriever would do better than a random sample on these three kinds, and this run does not test one.</p>
+<h2><span class="no">7</span>Source, media and reproduce</h2>
+<p>Model: <code>subq-savant-1.4</code> through the Responses API at reasoning effort <code>low</code>. Source, the planted-defect answer key, every verbatim response and the scorer: <a href="https://github.com/joshuaswarren/remnic-xray">github.com/joshuaswarren/remnic-xray</a>. Demo video: <a href="https://joshuaswarren.github.io/remnic-xray/media/demo.mp4">demo.mp4</a>. Screenshots: <a href="https://joshuaswarren.github.io/remnic-xray/media/result.png">result</a>, <a href="https://joshuaswarren.github.io/remnic-xray/media/recall.png">recall</a>, <a href="https://joshuaswarren.github.io/remnic-xray/media/defects.png">every planted defect</a>, <a href="https://joshuaswarren.github.io/remnic-xray/media/spend.png">spend</a>.</p>
+<p>Reproduce without a key: <code>python3 scripts/contest_check.py</code>. A live call needs a SubQ key in <code>~/.config/subq/env</code> and <code>--confirm-spend</code> under the $1.00 budget (${ledger["usd_at_list_price"]:.2f} spent).</p>
 </main>
 <script>
 document.querySelectorAll('#f button').forEach(function(b){{b.onclick=function(){{
