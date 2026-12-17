@@ -1,0 +1,52 @@
+{
+ "prices_usd_per_million": {
+  "input": 0.1,
+  "cached_input": 0.01,
+  "output": 0.5
+ },
+ "price_source": "https://docs.subq.ai/using-the-api/release-notes",
+ "files": {
+  "failed_w25_effort_high.json": {
+   "input_tokens": 413889,
+   "cached_tokens": 0,
+   "output_tokens": 80000,
+   "usd": 0.081389
+  },
+  "incomplete_w50_cap60k.json": {
+   "input_tokens": 827662,
+   "cached_tokens": 0,
+   "output_tokens": 60000,
+   "usd": 0.112766
+  },
+  "superseded_w25_plan1.json": {
+   "input_tokens": 413889,
+   "cached_tokens": 0,
+   "output_tokens": 49033,
+   "usd": 0.065905
+  },
+  "w100.json": {
+   "input_tokens": 1604140,
+   "cached_tokens": 0,
+   "output_tokens": 29341,
+   "usd": 0.175085
+  },
+  "w25.json": {
+   "input_tokens": 413882,
+   "cached_tokens": 24576,
+   "output_tokens": 22082,
+   "usd": 0.050217
+  },
+  "w50.json": {
+   "input_tokens": 827662,
+   "cached_tokens": 827648,
+   "output_tokens": 150000,
+   "usd": 0.083278
+  }
+ },
+ "calls": 6,
+ "input_tokens": 4501124,
+ "cached_tokens": 852224,
+ "output_tokens": 390456,
+ "total_tokens": 4891580,
+ "usd_at_list_price": 0.5686
+}

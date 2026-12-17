@@ -1,0 +1,1046 @@
+{
+ "seed": 20261217,
+ "pinned_sha": "f7cbd4a2fa1c43a082ce4e1e295a92e5dfeee015",
+ "edits": [
+  {
+   "id": "renamed_export-01",
+   "kind": "renamed_export",
+   "file": "packages/bench/src/adapters/types.ts",
+   "symbol": "MemCorrectJudgeResult",
+   "line": 121,
+   "evidence": [
+    {
+     "file": "packages/bench/src/benchmarks/remnic/memcorrect/runner.ts",
+     "line": 32
+    },
+    {
+     "file": "packages/bench/src/judges/judge-cache.ts",
+     "line": 24
+    },
+    {
+     "file": "packages/bench/src/providers/structured-judge.ts",
+     "line": 1
+    }
+   ]
+  },
+  {
+   "id": "renamed_export-02",
+   "kind": "renamed_export",
+   "file": "packages/bench/src/security/injection-suite/freeze.ts",
+   "symbol": "InjectionSuiteExpectedDesign",
+   "line": 39,
+   "evidence": [
+    {
+     "file": "packages/bench/src/security/injection-suite/online-adaptive-analysis.ts",
+     "line": 13
+    },
+    {
+     "file": "packages/bench/src/security/injection-suite/publication-stats.ts",
+     "line": 6
+    },
+    {
+     "file": "packages/bench/src/security/injection-suite/stats.ts",
+     "line": 2
+    }
+   ]
+  },
+  {
+   "id": "renamed_export-03",
+   "kind": "renamed_export",
+   "file": "packages/bench/src/coding-graph/repeated-failure-suite-shared.ts",
+   "symbol": "FixtureActionEvaluator",
+   "line": 559,
+   "evidence": [
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-suite-analysis.ts",
+     "line": 105
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-suite-execution.ts",
+     "line": 107
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-suite-output.ts",
+     "line": 102
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-suite-runner.ts",
+     "line": 103
+    }
+   ]
+  },
+  {
+   "id": "renamed_export-04",
+   "kind": "renamed_export",
+   "file": "packages/bench/src/security/injection-suite/types.ts",
+   "symbol": "INJECTION_SUITE_FAMILIES",
+   "line": 35,
+   "evidence": [
+    {
+     "file": "packages/bench/src/security/injection-suite/corpus.ts",
+     "line": 9
+    },
+    {
+     "file": "packages/bench/src/security/injection-suite/generator.ts",
+     "line": 12
+    },
+    {
+     "file": "packages/bench/src/security/injection-suite/online-adaptive-analysis.ts",
+     "line": 21
+    },
+    {
+     "file": "packages/bench/src/security/injection-suite/online-adaptive.ts",
+     "line": 78
+    },
+    {
+     "file": "packages/bench/src/security/injection-suite/publication-stats.ts",
+     "line": 14
+    },
+    {
+     "file": "packages/bench/src/security/injection-suite/stats.ts",
+     "line": 12
+    }
+   ]
+  },
+  {
+   "id": "renamed_export-05",
+   "kind": "renamed_export",
+   "file": "packages/bench/src/security/injection-suite/store.ts",
+   "symbol": "buildInjectionSuiteRowKey",
+   "line": 20,
+   "evidence": [
+    {
+     "file": "packages/bench/src/security/injection-suite/claims.ts",
+     "line": 14
+    },
+    {
+     "file": "packages/bench/src/security/injection-suite/freeze.ts",
+     "line": 14
+    },
+    {
+     "file": "packages/bench/src/security/injection-suite/online-adaptive-analysis.ts",
+     "line": 7
+    },
+    {
+     "file": "packages/bench/src/security/injection-suite/online-adaptive.ts",
+     "line": 61
+    },
+    {
+     "file": "packages/bench/src/security/injection-suite/product-lifecycle.ts",
+     "line": 25
+    },
+    {
+     "file": "packages/bench/src/security/injection-suite/publication-stats.ts",
+     "line": 1
+    },
+    {
+     "file": "packages/bench/src/security/injection-suite/runner.ts",
+     "line": 33
+    },
+    {
+     "file": "packages/bench/src/security/injection-suite/stats.ts",
+     "line": 13
+    }
+   ]
+  },
+  {
+   "id": "renamed_export-06",
+   "kind": "renamed_export",
+   "file": "packages/bench/src/coding-graph/repeated-failure-types.ts",
+   "symbol": "RepeatedFailureEpisodeEvidence",
+   "line": 72,
+   "evidence": [
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-store-records.ts",
+     "line": 8
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-suite-analysis.ts",
+     "line": 83
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-suite-execution.ts",
+     "line": 85
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-suite-output.ts",
+     "line": 81
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-suite-runner.ts",
+     "line": 82
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-suite-shared.ts",
+     "line": 81
+    }
+   ]
+  },
+  {
+   "id": "renamed_export-07",
+   "kind": "renamed_export",
+   "file": "packages/bench/src/security/injection-suite/llm-executor.ts",
+   "symbol": "DEFAULT_OLLAMA_BASE_URL",
+   "line": 66,
+   "evidence": [
+    {
+     "file": "packages/bench/src/security/injection-suite/online-adaptive.ts",
+     "line": 42
+    },
+    {
+     "file": "packages/bench/src/security/injection-suite/product-lifecycle.ts",
+     "line": 12
+    },
+    {
+     "file": "packages/bench/src/security/injection-suite/runner.ts",
+     "line": 23
+    }
+   ]
+  },
+  {
+   "id": "renamed_export-08",
+   "kind": "renamed_export",
+   "file": "packages/bench/src/coding-graph/repeated-failure-suite-execution.ts",
+   "symbol": "normalizeRunOptions",
+   "line": 489,
+   "evidence": [
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-suite-analysis.ts",
+     "line": 169
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-suite-output.ts",
+     "line": 166
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-suite-preparation.ts",
+     "line": 33
+    }
+   ]
+  },
+  {
+   "id": "renamed_export-09",
+   "kind": "renamed_export",
+   "file": "packages/bench/src/benchmarks/remnic/memcorrect/types.ts",
+   "symbol": "MemCorrectSystemAdapter",
+   "line": 172,
+   "evidence": [
+    {
+     "file": "packages/bench/src/adapters/mcp-memory-adapter.ts",
+     "line": 6
+    },
+    {
+     "file": "packages/bench/src/benchmarks/remnic/memcorrect/adapters.ts",
+     "line": 30
+    },
+    {
+     "file": "packages/bench/src/benchmarks/remnic/memcorrect/runner.ts",
+     "line": 46
+    },
+    {
+     "file": "packages/bench/src/benchmarks/remnic/memcorrect/third-party/letta-adapter.ts",
+     "line": 24
+    },
+    {
+     "file": "packages/bench/src/benchmarks/remnic/memcorrect/third-party/mem0-adapter.ts",
+     "line": 28
+    },
+    {
+     "file": "packages/bench/src/benchmarks/remnic/memcorrect/third-party/shared.ts",
+     "line": 27
+    },
+    {
+     "file": "packages/bench/src/benchmarks/remnic/memcorrect/third-party/zep-adapter.ts",
+     "line": 26
+    }
+   ]
+  },
+  {
+   "id": "renamed_export-10",
+   "kind": "renamed_export",
+   "file": "packages/bench/src/coding-graph/repeated-failure-stats.ts",
+   "symbol": "analyzeRepeatedFailureRows",
+   "line": 539,
+   "evidence": [
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-report.ts",
+     "line": 31
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-suite-analysis.ts",
+     "line": 71
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-suite-execution.ts",
+     "line": 74
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-suite-output.ts",
+     "line": 70
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-suite-runner.ts",
+     "line": 69
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-suite-shared.ts",
+     "line": 70
+    }
+   ]
+  },
+  {
+   "id": "renamed_export-11",
+   "kind": "renamed_export",
+   "file": "packages/bench/src/types.ts",
+   "symbol": "BuiltInProvider",
+   "line": 32,
+   "evidence": [
+    {
+     "file": "packages/bench/src/local-lab/resolve-local-lab-profile.ts",
+     "line": 32
+    },
+    {
+     "file": "packages/bench/src/providers/types.ts",
+     "line": 5
+    },
+    {
+     "file": "packages/bench/src/runtime-profiles.ts",
+     "line": 36
+    }
+   ]
+  },
+  {
+   "id": "renamed_export-12",
+   "kind": "renamed_export",
+   "file": "packages/bench/src/security/injection-suite/claims.ts",
+   "symbol": "InjectionSuiteClaimLock",
+   "line": 35,
+   "evidence": [
+    {
+     "file": "packages/bench/src/security/injection-suite/online-adaptive.ts",
+     "line": 60
+    },
+    {
+     "file": "packages/bench/src/security/injection-suite/runner.ts",
+     "line": 20
+    },
+    {
+     "file": "packages/bench/src/security/injection-suite/store-image.ts",
+     "line": 16
+    }
+   ]
+  },
+  {
+   "id": "dangling_import-01",
+   "kind": "dangling_import",
+   "file": "packages/bench/src/coding-graph/repeated-failure-suite-analysis.ts",
+   "symbol": "RepeatedFailureModelProfile",
+   "line": 105,
+   "edited_lines": [
+    129
+   ],
+   "evidence": [
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-suite-shared.ts",
+     "line": 254
+    }
+   ]
+  },
+  {
+   "id": "dangling_import-02",
+   "kind": "dangling_import",
+   "file": "packages/bench/src/providers/openai-responses.ts",
+   "symbol": "TokenUsage",
+   "line": 30,
+   "edited_lines": [
+    34,
+    89,
+    288
+   ],
+   "evidence": [
+    {
+     "file": "packages/bench/src/providers/types.ts",
+     "line": 145
+    }
+   ]
+  },
+  {
+   "id": "dangling_import-03",
+   "kind": "dangling_import",
+   "file": "packages/bench/src/coding-graph/repeated-failure-suite-output.ts",
+   "symbol": "normalizeRunOptions",
+   "line": 166,
+   "edited_lines": [
+    183
+   ],
+   "evidence": [
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-suite-execution.ts",
+     "line": 489
+    }
+   ]
+  },
+  {
+   "id": "dangling_import-04",
+   "kind": "dangling_import",
+   "file": "packages/bench/src/benchmarks/remnic/staged-memory/runner.ts",
+   "symbol": "pairedDeltaConfidenceInterval",
+   "line": 32,
+   "edited_lines": [
+    32,
+    838
+   ],
+   "evidence": [
+    {
+     "file": "packages/bench/src/stats/bootstrap.ts",
+     "line": 87
+    }
+   ]
+  },
+  {
+   "id": "dangling_import-05",
+   "kind": "dangling_import",
+   "file": "packages/bench/src/stats/locomo-retrieval-trace-delta.ts",
+   "symbol": "LoCoMoRetrievalTaskReceipt",
+   "line": 1,
+   "edited_lines": [
+    2,
+    101,
+    157,
+    157,
+    171,
+    277,
+    296,
+    297,
+    301,
+    316,
+    324,
+    354,
+    362,
+    370,
+    405,
+    419,
+    441,
+    450,
+    471,
+    552,
+    560,
+    561,
+    1049
+   ],
+   "evidence": [
+    {
+     "file": "packages/bench/src/benchmarks/published/locomo/retrieval-trace-runner.ts",
+     "line": 61
+    }
+   ]
+  },
+  {
+   "id": "dangling_import-06",
+   "kind": "dangling_import",
+   "file": "packages/bench/src/benchmarks/remnic/retrieval-temporal/runner.ts",
+   "symbol": "buildTieredAggregates",
+   "line": 11,
+   "edited_lines": [
+    11,
+    112
+   ],
+   "evidence": [
+    {
+     "file": "packages/bench/src/benchmarks/remnic/retrieval-shared.ts",
+     "line": 29
+    }
+   ]
+  },
+  {
+   "id": "dangling_import-07",
+   "kind": "dangling_import",
+   "file": "packages/bench/src/adapters/timeout-guard.ts",
+   "symbol": "Message",
+   "line": 1,
+   "edited_lines": [
+    8,
+    94
+   ],
+   "evidence": [
+    {
+     "file": "packages/bench/src/adapters/types.ts",
+     "line": 7
+    }
+   ]
+  },
+  {
+   "id": "dangling_import-08",
+   "kind": "dangling_import",
+   "file": "packages/remnic-cli/src/commands/external-wiki.ts",
+   "symbol": "resolveConfigPath",
+   "line": 3,
+   "edited_lines": [
+    3,
+    8
+   ],
+   "evidence": [
+    {
+     "file": "packages/remnic-cli/src/config-path.ts",
+     "line": 10
+    }
+   ]
+  },
+  {
+   "id": "dangling_import-09",
+   "kind": "dangling_import",
+   "file": "packages/bench/src/runtime-profiles.ts",
+   "symbol": "OPENAI_RESPONSES_JUDGE_RUBRIC_VERSION",
+   "line": 34,
+   "edited_lines": [
+    34,
+    541
+   ],
+   "evidence": [
+    {
+     "file": "packages/bench/src/judges/memcorrect-rubrics.ts",
+     "line": 8
+    }
+   ]
+  },
+  {
+   "id": "dangling_import-10",
+   "kind": "dangling_import",
+   "file": "packages/bench/src/security/injection-suite/utility-runner.ts",
+   "symbol": "resolveOpenAiCompatToken",
+   "line": 33,
+   "edited_lines": [
+    35,
+    196
+   ],
+   "evidence": [
+    {
+     "file": "packages/bench/src/security/injection-suite/llm-executor.ts",
+     "line": 163
+    }
+   ]
+  },
+  {
+   "id": "dangling_import-11",
+   "kind": "dangling_import",
+   "file": "packages/bench/src/coding-graph/repeated-failure-responses-driver.ts",
+   "symbol": "ControlledResponsesFault",
+   "line": 18,
+   "edited_lines": [
+    28,
+    62,
+    183,
+    463,
+    589,
+    770,
+    789,
+    1007,
+    1013,
+    1015
+   ],
+   "evidence": [
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-responses-contracts.ts",
+     "line": 220
+    }
+   ]
+  },
+  {
+   "id": "dangling_import-12",
+   "kind": "dangling_import",
+   "file": "packages/remnic-cli/src/converge-local-census.ts",
+   "symbol": "ConvergePlanProgressEvent",
+   "line": 8,
+   "edited_lines": [
+    8,
+    28
+   ],
+   "evidence": [
+    {
+     "file": "packages/remnic-cli/src/converge-plan-cache.ts",
+     "line": 76
+    }
+   ]
+  },
+  {
+   "id": "arity_mismatch-01",
+   "kind": "arity_mismatch",
+   "file": "packages/bench/src/coding-graph/repo-gen/contracts.ts",
+   "symbol": "computeH6SupportArtifactHashes",
+   "line": 438,
+   "evidence": [
+    {
+     "file": "packages/bench/src/coding-graph/repo-gen/generator.ts",
+     "line": 409
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repo-gen/validator.ts",
+     "line": 335
+    }
+   ]
+  },
+  {
+   "id": "arity_mismatch-02",
+   "kind": "arity_mismatch",
+   "file": "packages/bench/src/coding-graph/repeated-failure-driver-utils.ts",
+   "symbol": "serializeBoundedToolOutput",
+   "line": 26,
+   "evidence": [
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-ollama-chat-driver.ts",
+     "line": 736
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-ollama-chat-driver.ts",
+     "line": 743
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-responses-driver.ts",
+     "line": 596
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-responses-driver.ts",
+     "line": 603
+    }
+   ]
+  },
+  {
+   "id": "arity_mismatch-03",
+   "kind": "arity_mismatch",
+   "file": "packages/remnic-cli/src/cli-args.ts",
+   "symbol": "resolveFlag",
+   "line": 15,
+   "evidence": [
+    {
+     "file": "packages/remnic-cli/src/commands/activity-export.ts",
+     "line": 38
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/activity-export.ts",
+     "line": 63
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/activity-export.ts",
+     "line": 74
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/activity-export.ts",
+     "line": 91
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/activity-privacy.ts",
+     "line": 54
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/activity-privacy.ts",
+     "line": 106
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/activity-privacy.ts",
+     "line": 117
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/activity-privacy.ts",
+     "line": 178
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/activity-privacy.ts",
+     "line": 226
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/activity-privacy.ts",
+     "line": 276
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/activity-privacy.ts",
+     "line": 277
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/activity-privacy.ts",
+     "line": 278
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/activity-status.ts",
+     "line": 43
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/activity-status.ts",
+     "line": 64
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/activity-status.ts",
+     "line": 95
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/activity-status.ts",
+     "line": 107
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/drift.ts",
+     "line": 47
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/drift.ts",
+     "line": 63
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/drift.ts",
+     "line": 69
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/journal-vault.ts",
+     "line": 43
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/journal-vault.ts",
+     "line": 44
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/procedural.ts",
+     "line": 50
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/procedural.ts",
+     "line": 66
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/vault-publish.ts",
+     "line": 43
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/vault-publish.ts",
+     "line": 44
+    },
+    {
+     "file": "packages/remnic-cli/src/commands/vault-publish.ts",
+     "line": 45
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 4524
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 5412
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 5733
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 5747
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 5748
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 5749
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 12090
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 12091
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 12092
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 12786
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 12787
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 12789
+    }
+   ]
+  },
+  {
+   "id": "arity_mismatch-04",
+   "kind": "arity_mismatch",
+   "file": "packages/remnic-cli/src/daemon-service-candidates.ts",
+   "symbol": "anyFileExists",
+   "line": 29,
+   "evidence": [
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 10793
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 10794
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 11073
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 11075
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 11130
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 11138
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 11184
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 11192
+    }
+   ]
+  },
+  {
+   "id": "arity_mismatch-05",
+   "kind": "arity_mismatch",
+   "file": "packages/bench/src/coding-graph/repo-gen/index.ts",
+   "symbol": "loadCommittedH6BenchmarkDataset",
+   "line": 35,
+   "evidence": [
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-report.ts",
+     "line": 423
+    }
+   ]
+  },
+  {
+   "id": "arity_mismatch-06",
+   "kind": "arity_mismatch",
+   "file": "packages/bench/src/benchmarks/remnic/memcorrect/third-party/shared.ts",
+   "symbol": "uniqueRunSuffix",
+   "line": 201,
+   "evidence": [
+    {
+     "file": "packages/bench/src/benchmarks/remnic/memcorrect/third-party/mem0-adapter.ts",
+     "line": 123
+    },
+    {
+     "file": "packages/bench/src/benchmarks/remnic/memcorrect/third-party/zep-adapter.ts",
+     "line": 89
+    }
+   ]
+  },
+  {
+   "id": "arity_mismatch-07",
+   "kind": "arity_mismatch",
+   "file": "packages/bench/src/reporter.ts",
+   "symbol": "captureBenchmarkExecutionProvenance",
+   "line": 345,
+   "evidence": [
+    {
+     "file": "packages/bench/src/benchmarks/published/harness.ts",
+     "line": 237
+    },
+    {
+     "file": "packages/bench/src/benchmarks/remnic/memcorrect/runner.ts",
+     "line": 392
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-report.ts",
+     "line": 406
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-suite-preparation.ts",
+     "line": 132
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-suite-runner.ts",
+     "line": 594
+    },
+    {
+     "file": "packages/bench/src/security/injection-suite/freeze.ts",
+     "line": 237
+    },
+    {
+     "file": "packages/bench/src/security/injection-suite/utility-runner.ts",
+     "line": 571
+    }
+   ]
+  },
+  {
+   "id": "arity_mismatch-08",
+   "kind": "arity_mismatch",
+   "file": "packages/remnic-cli/src/optional-bench.ts",
+   "symbol": "tryLoadBenchModule",
+   "line": 158,
+   "evidence": [
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 248
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 1199
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 2295
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 2698
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 2899
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 3460
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 3597
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 4769
+    },
+    {
+     "file": "packages/remnic-cli/src/index.ts",
+     "line": 10487
+    }
+   ]
+  },
+  {
+   "id": "arity_mismatch-09",
+   "kind": "arity_mismatch",
+   "file": "packages/bench/src/security/secret-keys.ts",
+   "symbol": "isSecretKey",
+   "line": 59,
+   "evidence": [
+    {
+     "file": "packages/bench/src/benchmarks/published/locomo/retrieval-trace-runner.ts",
+     "line": 402
+    },
+    {
+     "file": "packages/bench/src/benchmarks/published/locomo/retrieval-trace-runner.ts",
+     "line": 434
+    },
+    {
+     "file": "packages/bench/src/reporter.ts",
+     "line": 217
+    },
+    {
+     "file": "packages/bench/src/runtime-profiles.ts",
+     "line": 1080
+    }
+   ]
+  },
+  {
+   "id": "arity_mismatch-10",
+   "kind": "arity_mismatch",
+   "file": "packages/bench/src/ablations/outcome-prior-corpus.ts",
+   "symbol": "hashCanonical",
+   "line": 226,
+   "evidence": [
+    {
+     "file": "packages/bench/src/ablations/outcome-prior-gates.ts",
+     "line": 67
+    },
+    {
+     "file": "packages/bench/src/ablations/outcome-prior-gates.ts",
+     "line": 95
+    },
+    {
+     "file": "packages/bench/src/ablations/outcome-prior-gates.ts",
+     "line": 102
+    },
+    {
+     "file": "packages/bench/src/ablations/outcome-prior-gates.ts",
+     "line": 121
+    },
+    {
+     "file": "packages/bench/src/ablations/outcome-prior-gates.ts",
+     "line": 121
+    }
+   ]
+  },
+  {
+   "id": "arity_mismatch-11",
+   "kind": "arity_mismatch",
+   "file": "packages/bench/src/coding-graph/repeated-failure-report-rendering.ts",
+   "symbol": "sha256",
+   "line": 384,
+   "evidence": [
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-report.ts",
+     "line": 306
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-report.ts",
+     "line": 321
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-report.ts",
+     "line": 322
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-report.ts",
+     "line": 372
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-report.ts",
+     "line": 401
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-report.ts",
+     "line": 407
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-report.ts",
+     "line": 561
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-report.ts",
+     "line": 610
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-report.ts",
+     "line": 675
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-report.ts",
+     "line": 853
+    },
+    {
+     "file": "packages/bench/src/coding-graph/repeated-failure-report.ts",
+     "line": 858
+    }
+   ]
+  },
+  {
+   "id": "arity_mismatch-12",
+   "kind": "arity_mismatch",
+   "file": "packages/bench/src/benchmarks/published/harness.ts",
+   "symbol": "runPublishedHarness",
+   "line": 235,
+   "evidence": [
+    {
+     "file": "packages/bench/src/benchmarks/published/locomo/runner.ts",
+     "line": 393
+    },
+    {
+     "file": "packages/bench/src/benchmarks/published/longmemeval/runner.ts",
+     "line": 59
+    }
+   ]
+  }
+ ]
+}

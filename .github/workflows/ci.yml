@@ -1,0 +1,29 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  clean-clone:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python3 tests/test_xray.py
+      - name: the plan is reproduced from the pinned Remnic commit
+        run: |
+          python3 scripts/corpus.py fetch
+          python3 scripts/plant.py
+          python3 scripts/pack.py
+          git diff --exit-code results/planted.json
+      - name: score and ledger are reproduced from the shipped responses
+        run: |
+          python3 scripts/score.py
+          python3 scripts/spend.py --write
+          python3 scripts/build_studio.py
+          git diff --exit-code results/ docs/
+      - name: dry-run spends nothing and a live run needs confirmation
+        run: |
+          python3 scripts/run.py --dry-run
+          ! python3 scripts/run.py --arm=w25
+      - name: links, claims, studio and leaks
+        run: python3 scripts/contest_check.py

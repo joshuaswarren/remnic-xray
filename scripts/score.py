@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Score each window's response against the planted defects. Model-free ground truth.
+
+A report `DEFECT <kind> <path>:<line> :: ... :: also <path>:<line>` hits a planted defect only when it
+points at BOTH sides: one of its two locations is within TOLERANCE lines of an edited line and the other is
+within TOLERANCE lines of an evidence line in another file. A report with one location, or two locations in
+the edited file, is not a hit. The kind is not compared: a renamed export seen from an importer is a dangling import.
+A planted defect is found at most once and a report counts for at most one planted defect.
+
+For each window: recall over all planted defects, recall over the defects the window can show (the edited
+file and at least one file that shows the disagreement are both in the window), precision as hits over
+reports (every unmatched report counts against it), and the unmatched reports, which are listed for review.
+
+    python3 scripts/score.py        # writes results/score.json
+"""
+import json
+import os
+import pathlib
+import re
+import statistics
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+RESULTS = ROOT / "results"
+TOLERANCE = 5
+REPORT_RE = re.compile(r"^\s*DEFECT\s+(\w+)\s+(\S+?):(\d+)\s*::\s*(.*?)(?:\s*::\s*also\s+(\S+?):(\d+))?\s*$")
+
+
+def parse_reports(text: str) -> list:
+    out = []
+    for line in text.splitlines():
+        m = REPORT_RE.match(line)
+        if m:
+            out.append({"kind": m.group(1), "path": m.group(2), "line": int(m.group(3)), "what": m.group(4),
+                        "also": [m.group(5), int(m.group(6))] if m.group(5) else None})
+    return out
+
+
+def edited(edit: dict) -> list:
+    return [(edit["file"], ln) for ln in edit.get("edited_lines", [edit["line"]])]
+
+
+def evidence(edit: dict) -> list:
+    return [(e["file"], e["line"]) for e in edit.get("evidence", [])]
+
+
+def near(a: tuple, b: tuple) -> int:
+    return abs(a[1] - b[1]) if a[0] == b[0] else 10 ** 9
+
+
+def match(reports: list, edits: list) -> tuple:
+    """Greedy nearest match. Returns ({edit id: report index}, [unmatched report indexes])."""
+    pairs = []
+    for ri, r in enumerate(reports):
+        if not r["also"]:
+            continue
+        a, b = (r["path"], r["line"]), tuple(r["also"])
+        for e in edits:
+            best = min(max(min((near(x, loc) for loc in edited(e)), default=10 ** 9),
+                           min((near(y, loc) for loc in evidence(e)), default=10 ** 9))
+                       for x, y in ((a, b), (b, a)))
+            if best <= TOLERANCE:
+                pairs.append((best, ri, e["id"]))
+    pairs.sort()
+    found, used = {}, set()
+    for _, ri, eid in pairs:
+        if eid not in found and ri not in used:
+            found[eid] = ri
+            used.add(ri)
+    return found, [i for i in range(len(reports)) if i not in used]
+
+
+def reachable(edit: dict, paths: set) -> bool:
+    if edit["file"] not in paths:
+        return False
+    return any(e["file"] in paths for e in edit.get("evidence", []))
+
+
+def spans(arm: dict, reports: list, found: dict) -> dict:
+    """How far apart, in the window's file order, the two files of each hit are."""
+    order = {p: i for i, p in enumerate(arm["paths"])}
+    pairs = [(reports[ri]["path"], reports[ri]["also"][0]) for ri in found.values()]
+    gaps = sorted(abs(order[a] - order[b]) for a, b in pairs if a in order and b in order)
+    return {"cross_dir": sum(os.path.dirname(a) != os.path.dirname(b) for a, b in pairs),
+            "gap_files": gaps, "median_gap_files": statistics.median(gaps) if gaps else None,
+            "max_gap_files": gaps[-1] if gaps else None}
+
+
+def score_arm(arm: dict, edits: list) -> dict:
+    reports = parse_reports(arm["response"])
+    found, unmatched = match(reports, edits)
+    paths = set(arm["paths"])
+    can = [e for e in edits if reachable(e, paths)]
+    by_kind = {}
+    for e in edits:
+        k = by_kind.setdefault(e["kind"], {"planted": 0, "found": 0})
+        k["planted"] += 1
+        k["found"] += e["id"] in found
+    return {
+        "arm": arm["arm"], "share": arm["share"], "files": len(paths), "status": arm.get("status", "completed"),
+        "input_tokens": (arm.get("usage") or {}).get("input_tokens"),
+        "reports": len(reports), "found": len(found), "planted": len(edits),
+        "recall": len(found) / len(edits),
+        "reachable": len(can), "found_reachable": sum(1 for e in can if e["id"] in found),
+        "recall_reachable": (sum(1 for e in can if e["id"] in found) / len(can)) if can else None,
+        "precision": len(found) / len(reports) if reports else None,
+        "by_kind": by_kind, "span": spans(arm, reports, found),
+        "missed": [e["id"] for e in edits if e["id"] not in found],
+        "unmatched_reports": [reports[i] for i in unmatched],
+    }
+
+
+def main() -> None:
+    spec = json.loads((RESULTS / "planted.json").read_text())
+    rows = []
+    for arm in ("w25", "w50", "w100"):
+        path = RESULTS / f"{arm}.json"
+        if path.exists():
+            rows.append(score_arm(json.loads(path.read_text()), spec["edits"]))
+    if not rows:
+        print("score: no results/w*.json yet; nothing written")
+        return
+    (RESULTS / "score.json").write_text(json.dumps({"planted": len(spec["edits"]), "rows": rows}, indent=1) + "\n")
+    for r in rows:
+        if r["status"] != "completed":
+            print(f"{r['arm']}: {r['files']} files, {r['input_tokens']:,} tokens, status {r['status']}: no answer, not scored")
+            continue
+        rr = "n/a" if r["recall_reachable"] is None else f"{r['recall_reachable']:.2f}"
+        pr = "n/a" if r["precision"] is None else f"{r['precision']:.2f}"
+        print(f"{r['arm']}: {r['files']} files, {r['input_tokens']:,} tokens, reported {r['reports']}, found "
+              f"{r['found']}/{r['planted']} (recall {r['recall']:.2f}, reachable {r['found_reachable']}/{r['reachable']} = {rr}, "
+              f"precision {pr})")
+
+
+if __name__ == "__main__":
+    main()
