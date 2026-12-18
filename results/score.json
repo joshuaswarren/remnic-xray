@@ -193,6 +193,15 @@
     "median_gap_files": 1,
     "max_gap_files": 80
    },
+   "found_ids": [
+    "arity_mismatch-06",
+    "arity_mismatch-08",
+    "arity_mismatch-11",
+    "dangling_import-07",
+    "renamed_export-01",
+    "renamed_export-07",
+    "renamed_export-08"
+   ],
    "missed": [
     "renamed_export-02",
     "renamed_export-03",
