@@ -20,6 +20,7 @@ Demo video: [docs/media/demo.mp4](docs/media/demo.mp4). Screenshots: [recall](do
 |---|---:|---:|---:|---:|---:|---:|
 | `w25` (25% of the bytes) | 67 | 413,882 | 0/36 | 0/0 | 0 | n/a |
 | `w50` (50% of the bytes) | 163 | 827,662 | no answer | no answer | no answer | no answer |
+| `w50_r3` (50% again, 200K output cap) | 163 | 827,662 | 7/36 | 7/8 | 8 | 0.88 |
 | `w100` (the whole codebase) | 363 | 1,604,140 | 18/36 | 18/36 | 18 | 1.00 |
 | `w100_r2` (the same call, again) | 363 | 1,604,140 | 26/36 | 26/36 | 28 | 0.93 |
 
@@ -34,12 +35,18 @@ Demo video: [docs/media/demo.mp4](docs/media/demo.mp4). Screenshots: [recall](do
   arity mismatch 8 and 11 of 12.
 - "Reachable" means the edited file and at least one file that shows the disagreement are both in the window.
   The 25% window could show 0 of the 36, so its 0 says nothing about the model. The full window could show all 36.
-- The 50% window could have shown 8 of the 36. It returned **no answer, twice**. Both calls spent their whole
-  output budget on reasoning: 60,000 tokens, then 150,000. They are in the ledger. I did not try a third time.
+- The 50% window could have shown 8 of the 36. It returned **no answer, twice** — 60,000 and then 150,000
+  output tokens, all reasoning. A third call with a 200,000-token output cap completed in 10 minutes:
+  8 reports, 7 matched, precision 0.88, and **7 of the 8 defects the window could actually show**.
+  All four calls are in the ledger.
+- Like for like on the same 8 defects the 50% window could show: `w50_r3` found 7, `w100` found 3,
+  `w100_r2` found 7 — it ties the better full run, and the two full runs differ as much as the window
+  does. More context did not find more here.
 - In the first run, 6 of the 18 hits pair two files in different directories. The median pair is 5.5 files apart in the prompt
   and the farthest is 247 files apart. In the second run, 10 of the 26 hits cross directories. The median pair is 7.5 files apart
   and the farthest is 247 files apart. Most hits are close pairs. A retrieval system would find many of these.
   I did not run one, so I make no claim against it.
+- In `w50_r3`, 1 of the 7 hits crosses directories; the median pair is 1 files apart and the farthest is 80 files apart.
 
 ## How Savant is used
 
@@ -73,12 +80,12 @@ The three kinds of planted defect:
 
 ## Spend
 
-7 live calls, 6,105,264 input tokens (852,224 cached), 432,907 output tokens, 6,538,171 tokens in total,
-**$0.75** at SubQ's list price ($0.10 per million input tokens, $0.01 cached, $0.50 output).
+8 live calls, 6,932,926 input tokens (852,224 cached), 515,840 output tokens, 7,448,766 tokens in total,
+**$0.87** at SubQ's list price ($0.10 per million input tokens, $0.01 cached, $0.50 output).
 The budget I set for this entry was $1.00. `scripts/run.py` refuses to start a call unless you pass
 `--confirm-spend`, and it stops before a call if the spend plus the worst case of that call would pass the cap.
 
-Four of the seven calls did not produce a usable result. They are kept in `results/`:
+Four of the eight calls did not produce a usable result. They are kept in `results/`:
 
 | File | What happened |
 |---|---|
@@ -86,6 +93,7 @@ Four of the seven calls did not produce a usable result. They are kept in `resul
 | `superseded_w25_plan1.json` | A run on my first plan. The scorer then showed that an arity defect with a call in its own file could be found from one file. I changed the plan to exclude those, and the scorer to require two files. I reran `w25` and ran the other windows on the new plan. |
 | `incomplete_w50_cap60k.json` | 50% window, 60,000 output tokens, all reasoning, no answer. |
 | `w50.json` | 50% window, 150,000 output tokens, all reasoning, no answer. |
+| `w50_r3.json` | 50% window, third attempt, 200,000 output cap — completed; this is the scored `w50_r3` row. |
 
 I changed the scorer once more after the second full run. A correct report cited the last line of a 35-line
 import statement, 44 lines from the line I had stored for it. I now store the whole span of the statement.
@@ -101,8 +109,9 @@ Rescoring both runs changed the second from 25 to 26 and left the first at 18.
   measure the other windows more than once.
 - The windows are random samples of whole files. They are not a tuned retrieval system.
 - Recall at full size is 50% and 72%. Many planted defects were not reported in at least one run.
-- Reasoning effort was `low`, and the 50% window did not finish. I do not know whether a higher effort or a
-  different prompt would fix that.
+- Reasoning effort was `low`. The 50% window needed a 200,000-token output cap to finish; at 60,000 and
+  150,000 it burned the whole budget on reasoning and returned nothing. I do not know whether a different
+  prompt would need less.
 
 ## Reproduce
 

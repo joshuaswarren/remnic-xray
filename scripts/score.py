@@ -23,7 +23,7 @@ import statistics
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RESULTS = ROOT / "results"
 TOLERANCE = 5
-ARMS = ("w25", "w50", "w100", "w100_r2")
+ARMS = ("w25", "w50", "w50_r3", "w100", "w100_r2")
 REPORT_RE = re.compile(r"^\s*DEFECT\s+(\w+)\s+(\S+?):(\d+)\s*::\s*(.*?)(?:\s*::\s*also\s+(\S+?):(\d+))?\s*$")
 
 
