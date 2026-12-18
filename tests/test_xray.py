@@ -104,6 +104,23 @@ class Planting(unittest.TestCase):
             self.assertTrue(witnesses, e["id"])
             self.assertNotIn(e["file"], witnesses, e["id"])
 
+    def test_the_committed_plan_is_36_edits_on_distinct_real_files_with_in_range_lines(self):
+        import collections
+        files, _, _ = pack.planted_corpus()
+        spec = json.loads((ROOT / "results" / "planted.json").read_text())
+        edits = spec["edits"]
+        self.assertEqual(len(edits), 36)
+        self.assertEqual(collections.Counter(e["kind"] for e in edits),
+                         {"renamed_export": 12, "dangling_import": 12, "arity_mismatch": 12})
+        self.assertEqual(len({e["file"] for e in edits}), 36)
+        for e in edits:
+            n = len(files[e["file"]].splitlines())  # KeyError if the file is not in the corpus
+            self.assertTrue(1 <= e["line"] <= n, e["id"])
+            for x in e.get("evidence", []):
+                m = len(files[x["file"]].splitlines())
+                self.assertTrue(1 <= x["line"] <= x.get("end_line", x["line"]) <= m,
+                                f"{e['id']} {x['file']}")
+
     def test_an_edit_that_does_not_apply_is_an_error_not_a_silent_skip(self):
         bad = {"id": "x", "kind": "renamed_export", "file": "pkg/src/lib.ts", "symbol": "nope", "line": 1}
         with self.assertRaises(ValueError):
