@@ -1,4 +1,4 @@
 {
- "w100_r2 packages/bench/src/types.ts:35": "wrong path. The renamed export is in security/injection-suite/types.ts (planted renamed_export-04). The report names a different file, types.ts, which has no such symbol. A miss of the citation, not a second defect.",
+ "w100_r2 packages/bench/src/types.ts:35": "wrong path. The renamed export is in bench/security/injection-suite/types.ts (planted renamed_export-04). The report names a different file, types.ts, which has no such symbol. A miss of the citation, not a second defect.",
  "w100_r2 packages/remnic-cli/src/runtime-profiles.ts:34": "wrong package. The edited file is packages/bench/src/runtime-profiles.ts (planted dangling_import-09). remnic-cli has no file of that name. The claim is right; the path is not."
 }

@@ -67,6 +67,9 @@ def main() -> None:
                                    else "missed" if score.reachable(e, paths) else "out") for e in edits}
     ledger = spend.ledger()
     full = [r for r in done if r["share"] == 1.0]
+    two = score.overlaps(rows, len(edits))
+    mcnemar = next((o["mcnemar_p"] for o in two if o.get("mcnemar_p") is not None), None)
+    mcnemar_note = f" (exact McNemar p = {mcnemar:.2f})" if mcnemar is not None else ""
     both = " and ".join(str(r["found"]) for r in full)
     precisions = " and ".join(pct(r["precision"]) for r in full)
     first = done[0]
@@ -74,7 +77,11 @@ def main() -> None:
     trs = []
     for e in edits:
         cells = "".join(f'<td class="c {per[a["arm"]][e["id"]]}">{legend[per[a["arm"]][e["id"]]]}</td>' for a in rows)
-        trs.append(f'<tr data-kind="{e["kind"]}"><td>{esc(e["id"])}</td><td>{esc(e["file"].split("/src/", 1)[-1])}:{e["line"]}</td>'
+        loc = e["file"].removeprefix("packages/").replace("/src/", "/")
+        ev = ", ".join(x["file"].removeprefix("packages/").replace("/src/", "/") + ":" + str(x["line"])
+                       for x in e.get("evidence", []))
+        trs.append(f'<tr data-kind="{e["kind"]}"><td>{esc(e["id"])}</td>'
+                   f'<td title="shows the disagreement: {esc(ev)}">{esc(loc)}:{e["line"]}</td>'
                    f'<td>{esc(e["symbol"])}</td>{cells}</tr>')
     head = "".join(f'<th>{a["arm"]}</th>' for a in rows)
     summary = "".join(
@@ -82,12 +89,14 @@ def main() -> None:
         f'<td>{a["found_reachable"]}/{a["reachable"]}</td><td>{a["reports"]}</td>'
         f'<td>{pct(a["precision"])}</td></tr>' if a["status"] == "completed" else
         f'<tr><td>{a["arm"]}</td><td>{a["files"]}</td><td>{a["input_tokens"]:,}</td>'
-        f'<td colspan="4">no answer: the call spent its whole output cap on reasoning ({a["status"]})</td></tr>' for a in rows)
+        f'<td colspan="4">no answer: the call spent its whole output cap on reasoning ({a["status"]}); '
+        f'the window could have shown {a["reachable"]} of {a["planted"]}</td></tr>' for a in rows)
     unmatched = []
     for a in done:
         for u in a["unmatched_reports"]:
             note = review.get(a["arm"] + " " + u["path"] + ":" + str(u["line"]), "not checked")
-            unmatched.append(f'<tr><td>{a["arm"]}</td><td>{esc(u["path"].split("/src/", 1)[-1])}:{u["line"]}</td>'
+            loc = u["path"].removeprefix("packages/").replace("/src/", "/")
+            unmatched.append(f'<tr><td>{a["arm"]}</td><td>{esc(loc)}:{u["line"]}</td>'
                              f'<td>{esc(u["what"])}</td><td>{esc(note)}</td></tr>')
     if not unmatched:
         unmatched.append('<tr><td colspan="4">None. Every report matched a planted defect.</td></tr>')
@@ -117,7 +126,7 @@ svg{{width:100%;height:auto}}.grid{{stroke:var(--rule)}}.ax{{font:11px ui-monosp
 <div><b>{first["found"]}/{first["planted"]}</b>found in the {first["input_tokens"]:,}-token window, which could show {first["reachable"]} of them</div>
 <div><b>${ledger["usd_at_list_price"]:.2f}</b>total spend, {ledger["calls"]} calls</div></div>
 <p><img src="https://joshuaswarren.github.io/remnic-xray/media/result.png" alt="Recall against input tokens for each window" style="max-width:100%;border:1px solid var(--rule)"></p>
-<p>Same prompt and settings, so the gap between the runs is the model's own variance. Counts are mechanical. A report hits a defect only when it names both an edited line and a line in another file that shows the disagreement. The edits are made by a script from a fixed seed, so the answer key exists before the model reads anything.</p>
+<p>Same prompt and settings, so the gap between the runs is the model's own variance{mcnemar_note}. Counts are mechanical. A report hits a defect only when it names both an edited line and a line in another file that shows the disagreement. The edits are made by a script from a fixed seed, so the answer key exists before the model reads anything.</p>
 <h2><span class="no">2</span>Recall by window</h2>
 {curve_svg(done)}
 <table><tr><th>window</th><th>files</th><th>input tokens</th><th>found</th><th>found / reachable</th><th>reports</th><th>precision</th></tr>{summary}</table>
@@ -131,7 +140,7 @@ svg{{width:100%;height:auto}}.grid{{stroke:var(--rule)}}.ax{{font:11px ui-monosp
 <h2><span class="no">5</span>Spend</h2>
 <p>{ledger["calls"]} calls, {ledger["input_tokens"]:,} input tokens, {ledger["output_tokens"]:,} output tokens, ${ledger["usd_at_list_price"]:.2f} at the published list price. The ledger is <code>results/spend.json</code>. It includes the calls that failed or were replaced.</p>
 <h2><span class="no">6</span>Limits</h2>
-<p>The planted defects are mechanical edits, so finding one takes comparison, not understanding. One corpus, one seed, one call per window, reasoning effort set to low. The 50% window returned no answer twice: both calls spent their whole output cap on reasoning (60,000 tokens, then 150,000). Windows are random whole-file samples, not a retrieval system, so a window that holds the edited file and none of its other-file evidence cannot find the defect; the table counts those as "not in window". A rename-aware retriever would do better than a random sample on these three kinds, and this run does not test one.</p>
+<p>The planted defects are mechanical edits, so finding one takes comparison, not understanding. They also carry a signature a lexical reader can exploit: a <code>V2</code> or <code>X</code> suffix, or a <code>strict: boolean</code> parameter nobody passes. A hit still has to cite a line in a second file that shows the disagreement, so pattern-matching the signature alone cannot score, but subtler edits would make the test harder. One corpus, one seed, one call per window, reasoning effort set to low. The 50% window returned no answer twice: both calls spent their whole output cap on reasoning (60,000 tokens, then 150,000). Windows are random whole-file samples, not a retrieval system, so a window that holds the edited file and none of its other-file evidence cannot find the defect; the table counts those as "not in window". A rename-aware retriever would do better than a random sample on these three kinds, and this run does not test one.</p>
 <h2><span class="no">7</span>Source, media and reproduce</h2>
 <p>Model: <code>subq-savant-1.4</code> through the Responses API at reasoning effort <code>low</code>. Source, the planted-defect answer key, every verbatim response and the scorer: <a href="https://github.com/joshuaswarren/remnic-xray">github.com/joshuaswarren/remnic-xray</a>. Demo video: <a href="https://joshuaswarren.github.io/remnic-xray/media/demo.mp4">demo.mp4</a>. Screenshots: <a href="https://joshuaswarren.github.io/remnic-xray/media/result.png">result</a>, <a href="https://joshuaswarren.github.io/remnic-xray/media/recall.png">recall</a>, <a href="https://joshuaswarren.github.io/remnic-xray/media/defects.png">every planted defect</a>, <a href="https://joshuaswarren.github.io/remnic-xray/media/spend.png">spend</a>.</p>
 <p>Reproduce without a key: <code>python3 scripts/contest_check.py</code>. A live call needs a SubQ key in <code>~/.config/subq/env</code> and <code>--confirm-spend</code> under the $1.00 budget (${ledger["usd_at_list_price"]:.2f} spent).</p>

@@ -14,6 +14,7 @@ reports (every unmatched report counts against it), and the unmatched reports, w
     python3 scripts/score.py        # writes results/score.json
 """
 import json
+import math
 import os
 import pathlib
 import re
@@ -109,9 +110,46 @@ def score_arm(arm: dict, edits: list) -> dict:
         "recall_reachable": (sum(1 for e in can if e["id"] in found) / len(can)) if can else None,
         "precision": len(found) / len(reports) if reports else None,
         "by_kind": by_kind, "span": spans(arm, reports, found),
+        "found_ids": sorted(found),
         "missed": [e["id"] for e in edits if e["id"] not in found],
         "unmatched_reports": [reports[i] for i in unmatched],
     }
+
+
+def mcnemar_p(b: int, c: int) -> float:
+    """Two-sided exact McNemar p-value on the discordant pairs b and c (binomial n=b+c, p=0.5)."""
+    n = b + c
+    if n == 0:
+        return 1.0
+    tail = sum(math.comb(n, k) for k in range(min(b, c) + 1)) / 2 ** n
+    return min(1.0, 2 * tail)
+
+
+def overlaps(rows: list, planted: int) -> list:
+    """For each share with two or more completed arms, which planted defects all, one or neither run found.
+
+    For exactly two arms, mcnemar_p is the exact two-sided p-value that the two runs find the same
+    share of planted defects — it makes "run-to-run variance" a computed statement.
+    """
+    out = []
+    shares = {}
+    for r in rows:
+        if r["status"] == "completed":
+            shares.setdefault(r["share"], []).append(r)
+    for share, group in shares.items():
+        if len(group) < 2:
+            continue
+        found_sets = [set(r["found_ids"]) for r in group]
+        common = set.intersection(*found_sets)
+        union = set.union(*found_sets)
+        row = {"share": share, "arms": [r["arm"] for r in group],
+               "found_in_all": len(common),
+               "found_only_in": [sorted(s - common) for s in found_sets],
+               "found_in_neither": planted - len(union)}
+        if len(group) == 2:
+            row["mcnemar_p"] = mcnemar_p(len(row["found_only_in"][0]), len(row["found_only_in"][1]))
+        out.append(row)
+    return out
 
 
 def main() -> None:
@@ -124,7 +162,9 @@ def main() -> None:
     if not rows:
         print("score: no results/w*.json yet; nothing written")
         return
-    (RESULTS / "score.json").write_text(json.dumps({"planted": len(spec["edits"]), "rows": rows}, indent=1) + "\n")
+    (RESULTS / "score.json").write_text(json.dumps(
+        {"planted": len(spec["edits"]), "rows": rows, "overlaps": overlaps(rows, len(spec["edits"]))},
+        indent=1) + "\n")
     for r in rows:
         if r["status"] != "completed":
             print(f"{r['arm']}: {r['files']} files, {r['input_tokens']:,} tokens, status {r['status']}: no answer, not scored")

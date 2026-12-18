@@ -21,6 +21,8 @@ import sys
 import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import run
+import score
 import spend
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -94,6 +96,8 @@ def check_claims() -> None:
     scored = json.loads((ROOT / "results/score.json").read_text())
     for row in scored["rows"]:
         wanted = {"input tokens": f"{row['input_tokens']:,}"}
+        if row["share"] < 1.0:
+            wanted["reachable"] = f"{row['reachable']} of the {row['planted']}"
         if row["status"] == "completed":
             wanted["recall"] = f"{row['found']}/{row['planted']}"
             if row["precision"] is not None:
@@ -116,6 +120,58 @@ def check_claims() -> None:
     on_disk = json.loads((ROOT / "results/spend.json").read_text())
     if on_disk != json.loads(json.dumps(ledger)):
         fail("claims", "results/spend.json is stale; run python3 scripts/spend.py --write")
+    spec = json.loads((ROOT / "results/planted.json").read_text())
+    rows = [score.score_arm(json.loads((ROOT / f"results/{arm}.json").read_text()), spec["edits"])
+            for arm in score.ARMS if (ROOT / f"results/{arm}.json").exists()]
+    expected = {"planted": len(spec["edits"]), "rows": rows,
+                "overlaps": score.overlaps(rows, len(spec["edits"]))}
+    if scored != expected:
+        fail("claims", "results/score.json is stale; run python3 scripts/score.py")
+    for o in scored.get("overlaps", []):
+        ordinal = ("first", "second", "third", "fourth")
+        if f"{o['found_in_all']} defects were found in both runs" not in readme:
+            fail("claims", f"README does not state the {o['arms']} overlap: {o['found_in_all']} found in both runs")
+        for i, ids in enumerate(o["found_only_in"]):
+            if f"{len(ids)} only in the {ordinal[i]}" not in readme:
+                fail("claims", f"README does not state the {o['arms'][i]}-only count: {len(ids)}")
+        if f"{o['found_in_neither']} in neither" not in readme:
+            fail("claims", f"README does not state the overlap miss count: {o['found_in_neither']} in neither")
+        if o.get("mcnemar_p") is not None and f"McNemar p = {o['mcnemar_p']:.2f}" not in readme:
+            fail("claims", f"README does not state the {o['arms']} McNemar p = {o['mcnemar_p']:.2f}")
+    full = [r for r in scored["rows"] if r["status"] == "completed" and r["share"] == 1.0]
+    for kind in full[0]["by_kind"] if full else {}:
+        planted = full[0]["by_kind"][kind]["planted"]
+        counts = " and ".join(str(r["by_kind"][kind]["found"]) for r in full) + f" of {planted}"
+        if counts not in readme:
+            fail("claims", f"README does not state {kind} found counts {counts}")
+
+
+def check_settings() -> None:
+    """Every scored arm ran the model and effort the README names, recorded in its own file."""
+    for name in score.ARMS:
+        path = ROOT / "results" / f"{name}.json"
+        if not path.exists():
+            continue
+        entry = json.loads(path.read_text())
+        if entry.get("model") != run.MODEL:
+            fail("settings", f"{name}.json ran {entry.get('model')}, not {run.MODEL}")
+        if entry.get("reasoning_effort") != run.EFFORT:
+            fail("settings", f"{name}.json ran effort {entry.get('reasoning_effort')}, not {run.EFFORT}")
+        for field in ("prompt_sha256", "paths", "share", "usage"):
+            if field not in entry:
+                fail("settings", f"{name}.json does not record {field}")
+
+
+def check_review() -> None:
+    """Every report that matched no plant is reviewed once, under its arm and location; nothing else."""
+    review_path = ROOT / "results/review.json"
+    scored = json.loads((ROOT / "results/score.json").read_text())
+    want = {f"{r['arm']} {u['path']}:{u['line']}" for r in scored["rows"] for u in r["unmatched_reports"]}
+    got = set(json.loads(review_path.read_text())) if review_path.exists() else set()
+    for key in sorted(want - got):
+        fail("review", f"unmatched report {key} has no note in results/review.json")
+    for key in sorted(got - want):
+        fail("review", f"results/review.json key {key} names no unmatched report in results/score.json")
 
 
 def check_leaks() -> None:
@@ -137,6 +193,8 @@ def main() -> None:
     check_links(online)
     check_studio()
     check_claims()
+    check_review()
+    check_settings()
     check_leaks()
     for line in failures:
         print("FAIL", line)

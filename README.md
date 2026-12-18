@@ -25,6 +25,7 @@ Demo video: [docs/media/demo.mp4](docs/media/demo.mp4). Screenshots: [recall](do
 
 - **The full 1.6M-token request found 18 of 36 on the first run and 26 of 36 on the second.** The prompt and
   the settings were identical. The spread is the model's own run-to-run variance. One run is not a score.
+  (Exact McNemar p = 0.06 on the 14 defects only one run found — consistent with chance.)
 - 15 defects were found in both runs, 3 only in the first, 11 only in the second, 7 in neither.
 - Precision is 1.00 and 0.93. Of the 28 reports in the second run, 26 matched a planted defect and 2 did not.
   I read both against the source. Each one names a real planted defect but cites the wrong path, so each is
@@ -32,9 +33,9 @@ Demo video: [docs/media/demo.mp4](docs/media/demo.mp4). Screenshots: [recall](do
 - By kind, first run then second: renamed export 2 and 10 of 12, dangling import 8 and 5 of 12,
   arity mismatch 8 and 11 of 12.
 - "Reachable" means the edited file and at least one file that shows the disagreement are both in the window.
-  The 25% window could show none of the 36, so its 0 says nothing about the model. The full window could show all 36.
-- The 50% window returned **no answer, twice**. Both calls spent their whole output budget on reasoning:
-  60,000 tokens, then 150,000. They are in the ledger. I did not try a third time.
+  The 25% window could show 0 of the 36, so its 0 says nothing about the model. The full window could show all 36.
+- The 50% window could have shown 8 of the 36. It returned **no answer, twice**. Both calls spent their whole
+  output budget on reasoning: 60,000 tokens, then 150,000. They are in the ledger. I did not try a third time.
 - In the first run, 6 of the 18 hits pair two files in different directories. The median pair is 5.5 files apart in the prompt
   and the farthest is 247 files apart. In the second run, 10 of the 26 hits cross directories. The median pair is 7.5 files apart
   and the farthest is 247 files apart. Most hits are close pairs. A retrieval system would find many of these.
@@ -93,6 +94,9 @@ Rescoring both runs changed the second from 25 to 26 and left the first at 18.
 ## Limits
 
 - The edits are mechanical. Finding one takes comparison, not understanding.
+- The edits also carry a signature a lexical reader can exploit: a `V2` or `X` suffix, or a `strict: boolean`
+  parameter nobody passes. A hit still has to cite a line in a second file that shows the disagreement, so
+  pattern-matching the signature alone cannot score, but subtler edits would make the test harder.
 - One corpus and one seed. Two calls of the whole codebase, which already differ by 8 defects. I did not
   measure the other windows more than once.
 - The windows are random samples of whole files. They are not a tuned retrieval system.
@@ -107,6 +111,7 @@ Python 3.11, standard library only.
 ```sh
 python3 scripts/corpus.py fetch      # sparse clone of Remnic at the pinned commit
 python3 scripts/plant.py             # writes results/planted.json; identical to the committed file
+python3 scripts/verify_runs.py       # every recorded run answered the prompt this repo rebuilds
 python3 scripts/run.py --dry-run     # sizes and worst-case cost, no call
 python3 scripts/score.py             # scores the committed responses
 python3 scripts/build_studio.py      # rebuilds docs/index.html
@@ -121,6 +126,7 @@ A live call needs a SubQ key in `~/.config/subq/env` (mode 600) and `--confirm-s
 
 - `scripts/corpus.py`, `plant.py`, `pack.py`: the corpus, the planted defects, the prompt and the windows
 - `scripts/run.py`, `score.py`, `spend.py`: the guarded runner, the scorer and the ledger
-- `scripts/build_studio.py`, `contest_check.py`: the page and the pre-submission check
+- `scripts/build_studio.py`, `contest_check.py`, `verify_runs.py`: the page, the pre-submission check and
+  the receipt that each recorded run answered the rebuilt prompt
 - `results/`: planted defects, verbatim responses with usage, score, ledger, review notes
 - `docs/index.html`: the live page

@@ -31,8 +31,9 @@ MAX_OUTPUT_TOKENS = int(os.environ.get("MAX_OUTPUT_TOKENS", "60000"))
 # Reasoning effort: the first live call (default "high") spent all 80,000 output tokens on reasoning and
 # returned no answer (results/failed_w25_effort_high.json). Every arm now runs at "low".
 EFFORT = "low"
-# Tokens per prompt byte, measured on the first live call: 413,889 input tokens for 1,426,891 bytes.
-TOKENS_PER_BYTE = float(os.environ.get("TOKENS_PER_BYTE", "0.29"))
+# Tokens per prompt byte, measured on the first live call: 413,889 input tokens for 1,426,891 bytes
+# (0.2901). The estimate is set above the measured value so the worst case stays a worst case.
+TOKENS_PER_BYTE = float(os.environ.get("TOKENS_PER_BYTE", "0.31"))
 
 
 def load_key():
