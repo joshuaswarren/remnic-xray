@@ -35,6 +35,7 @@
     "median_gap_files": null,
     "max_gap_files": null
    },
+   "found_ids": [],
    "missed": [
     "renamed_export-01",
     "renamed_export-02",
@@ -109,6 +110,7 @@
     "median_gap_files": null,
     "max_gap_files": null
    },
+   "found_ids": [],
    "missed": [
     "renamed_export-01",
     "renamed_export-02",
@@ -202,6 +204,26 @@
     "median_gap_files": 5.5,
     "max_gap_files": 247
    },
+   "found_ids": [
+    "arity_mismatch-01",
+    "arity_mismatch-04",
+    "arity_mismatch-05",
+    "arity_mismatch-07",
+    "arity_mismatch-08",
+    "arity_mismatch-09",
+    "arity_mismatch-10",
+    "arity_mismatch-11",
+    "dangling_import-02",
+    "dangling_import-03",
+    "dangling_import-04",
+    "dangling_import-05",
+    "dangling_import-06",
+    "dangling_import-10",
+    "dangling_import-11",
+    "dangling_import-12",
+    "renamed_export-08",
+    "renamed_export-12"
+   ],
    "missed": [
     "renamed_export-01",
     "renamed_export-02",
@@ -285,6 +307,34 @@
     "median_gap_files": 7.5,
     "max_gap_files": 247
    },
+   "found_ids": [
+    "arity_mismatch-01",
+    "arity_mismatch-03",
+    "arity_mismatch-04",
+    "arity_mismatch-05",
+    "arity_mismatch-06",
+    "arity_mismatch-07",
+    "arity_mismatch-08",
+    "arity_mismatch-09",
+    "arity_mismatch-10",
+    "arity_mismatch-11",
+    "arity_mismatch-12",
+    "dangling_import-02",
+    "dangling_import-04",
+    "dangling_import-05",
+    "dangling_import-06",
+    "dangling_import-10",
+    "renamed_export-01",
+    "renamed_export-02",
+    "renamed_export-03",
+    "renamed_export-05",
+    "renamed_export-06",
+    "renamed_export-07",
+    "renamed_export-08",
+    "renamed_export-10",
+    "renamed_export-11",
+    "renamed_export-12"
+   ],
    "missed": [
     "renamed_export-04",
     "renamed_export-09",
@@ -319,6 +369,37 @@
      ]
     }
    ]
+  }
+ ],
+ "overlaps": [
+  {
+   "share": 1.0,
+   "arms": [
+    "w100",
+    "w100_r2"
+   ],
+   "found_in_all": 15,
+   "found_only_in": [
+    [
+     "dangling_import-03",
+     "dangling_import-11",
+     "dangling_import-12"
+    ],
+    [
+     "arity_mismatch-03",
+     "arity_mismatch-06",
+     "arity_mismatch-12",
+     "renamed_export-01",
+     "renamed_export-02",
+     "renamed_export-03",
+     "renamed_export-05",
+     "renamed_export-06",
+     "renamed_export-07",
+     "renamed_export-10",
+     "renamed_export-11"
+    ]
+   ],
+   "found_in_neither": 7
   }
  ]
 }

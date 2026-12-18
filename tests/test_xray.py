@@ -204,6 +204,25 @@ class Scoring(unittest.TestCase):
         self.assertEqual(s["span"], {"cross_dir": 0, "gap_files": [1], "median_gap_files": 1, "max_gap_files": 1})
 
 
+class Overlap(unittest.TestCase):
+    def test_overlap_counts_all_only_and_neither(self):
+        rows = [
+            {"arm": "w100", "share": 1.0, "status": "completed", "found_ids": ["a", "b", "c"]},
+            {"arm": "w100_r2", "share": 1.0, "status": "completed", "found_ids": ["b", "c", "d"]},
+            {"arm": "w50", "share": 0.5, "status": "incomplete", "found_ids": []},
+        ]
+        got = score.overlaps(rows, 6)
+        self.assertEqual(len(got), 1)
+        self.assertEqual(got[0]["found_in_all"], 2)
+        self.assertEqual(got[0]["found_only_in"], [["a"], ["d"]])
+        self.assertEqual(got[0]["found_in_neither"], 2)
+        self.assertEqual(got[0]["arms"], ["w100", "w100_r2"])
+
+    def test_a_single_completed_arm_makes_no_overlap(self):
+        rows = [{"arm": "w100", "share": 1.0, "status": "completed", "found_ids": ["a"]}]
+        self.assertEqual(score.overlaps(rows, 3), [])
+
+
 class Runner(unittest.TestCase):
     def test_a_repeat_gets_its_own_result_file_and_the_first_run_keeps_its_name(self):
         self.assertEqual(run.stem("w100", ""), "w100")

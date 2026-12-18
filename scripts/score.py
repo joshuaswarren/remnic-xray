@@ -109,9 +109,30 @@ def score_arm(arm: dict, edits: list) -> dict:
         "recall_reachable": (sum(1 for e in can if e["id"] in found) / len(can)) if can else None,
         "precision": len(found) / len(reports) if reports else None,
         "by_kind": by_kind, "span": spans(arm, reports, found),
+        "found_ids": sorted(found),
         "missed": [e["id"] for e in edits if e["id"] not in found],
         "unmatched_reports": [reports[i] for i in unmatched],
     }
+
+
+def overlaps(rows: list, planted: int) -> list:
+    """For each share with two or more completed arms, which planted defects all, one or neither run found."""
+    out = []
+    shares = {}
+    for r in rows:
+        if r["status"] == "completed":
+            shares.setdefault(r["share"], []).append(r)
+    for share, group in shares.items():
+        if len(group) < 2:
+            continue
+        found_sets = [set(r["found_ids"]) for r in group]
+        common = set.intersection(*found_sets)
+        union = set.union(*found_sets)
+        out.append({"share": share, "arms": [r["arm"] for r in group],
+                    "found_in_all": len(common),
+                    "found_only_in": [sorted(s - common) for s in found_sets],
+                    "found_in_neither": planted - len(union)})
+    return out
 
 
 def main() -> None:
@@ -124,7 +145,9 @@ def main() -> None:
     if not rows:
         print("score: no results/w*.json yet; nothing written")
         return
-    (RESULTS / "score.json").write_text(json.dumps({"planted": len(spec["edits"]), "rows": rows}, indent=1) + "\n")
+    (RESULTS / "score.json").write_text(json.dumps(
+        {"planted": len(spec["edits"]), "rows": rows, "overlaps": overlaps(rows, len(spec["edits"]))},
+        indent=1) + "\n")
     for r in rows:
         if r["status"] != "completed":
             print(f"{r['arm']}: {r['files']} files, {r['input_tokens']:,} tokens, status {r['status']}: no answer, not scored")
