@@ -104,8 +104,8 @@ def check_claims() -> None:
                 wanted["precision"] = f"{row['precision']:.2f}"
         if row["status"] == "completed" and row["found"]:
             wanted["cross-directory hits"] = f"{row['span']['cross_dir']} of the {row['found']} hits"
-            wanted["farthest pair"] = f"{row['span']['max_gap_files']} files apart"
-            wanted["median pair"] = f"{row['span']['median_gap_files']} files apart"
+            wanted["farthest pair"] = f"{row['span']['max_gap_files']} file{'s' if row['span']['max_gap_files'] != 1 else ''} apart"
+            wanted["median pair"] = f"{row['span']['median_gap_files']} file{'s' if row['span']['median_gap_files'] != 1 else ''} apart"
         for what, text in wanted.items():
             if text not in readme:
                 fail("claims", f"README does not state {row['arm']} {what} = {text}")

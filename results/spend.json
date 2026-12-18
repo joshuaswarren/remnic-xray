@@ -47,12 +47,18 @@
    "cached_tokens": 827648,
    "output_tokens": 150000,
    "usd": 0.083278
+  },
+  "w50_r3.json": {
+   "input_tokens": 827662,
+   "cached_tokens": 0,
+   "output_tokens": 82933,
+   "usd": 0.124233
   }
  },
- "calls": 7,
- "input_tokens": 6105264,
+ "calls": 8,
+ "input_tokens": 6932926,
  "cached_tokens": 852224,
- "output_tokens": 432907,
- "total_tokens": 6538171,
- "usd_at_list_price": 0.7503
+ "output_tokens": 515840,
+ "total_tokens": 7448766,
+ "usd_at_list_price": 0.8745
 }

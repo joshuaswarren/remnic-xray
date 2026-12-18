@@ -152,6 +152,101 @@
    "unmatched_reports": []
   },
   {
+   "arm": "w50_r3",
+   "share": 0.5,
+   "files": 163,
+   "status": "completed",
+   "input_tokens": 827662,
+   "reports": 8,
+   "found": 7,
+   "planted": 36,
+   "recall": 0.19444444444444445,
+   "reachable": 8,
+   "found_reachable": 7,
+   "recall_reachable": 0.875,
+   "precision": 0.875,
+   "by_kind": {
+    "renamed_export": {
+     "planted": 12,
+     "found": 3
+    },
+    "dangling_import": {
+     "planted": 12,
+     "found": 1
+    },
+    "arity_mismatch": {
+     "planted": 12,
+     "found": 3
+    }
+   },
+   "span": {
+    "cross_dir": 1,
+    "gap_files": [
+     1,
+     1,
+     1,
+     1,
+     2,
+     3,
+     80
+    ],
+    "median_gap_files": 1,
+    "max_gap_files": 80
+   },
+   "found_ids": [
+    "arity_mismatch-06",
+    "arity_mismatch-08",
+    "arity_mismatch-11",
+    "dangling_import-07",
+    "renamed_export-01",
+    "renamed_export-07",
+    "renamed_export-08"
+   ],
+   "missed": [
+    "renamed_export-02",
+    "renamed_export-03",
+    "renamed_export-04",
+    "renamed_export-05",
+    "renamed_export-06",
+    "renamed_export-09",
+    "renamed_export-10",
+    "renamed_export-11",
+    "renamed_export-12",
+    "dangling_import-01",
+    "dangling_import-02",
+    "dangling_import-03",
+    "dangling_import-04",
+    "dangling_import-05",
+    "dangling_import-06",
+    "dangling_import-08",
+    "dangling_import-09",
+    "dangling_import-10",
+    "dangling_import-11",
+    "dangling_import-12",
+    "arity_mismatch-01",
+    "arity_mismatch-02",
+    "arity_mismatch-03",
+    "arity_mismatch-04",
+    "arity_mismatch-05",
+    "arity_mismatch-07",
+    "arity_mismatch-09",
+    "arity_mismatch-10",
+    "arity_mismatch-12"
+   ],
+   "unmatched_reports": [
+    {
+     "kind": "dangling_import",
+     "path": "packages/bench/src/coding-graph/repo-gen/validator.ts",
+     "line": 16,
+     "what": "imports computeH6InventoryHash, which generator.ts does not export",
+     "also": [
+      "packages/bench/src/coding-graph/repo-gen/generator.ts",
+      96
+     ]
+    }
+   ]
+  },
+  {
    "arm": "w100",
    "share": 1.0,
    "files": 363,
