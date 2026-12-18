@@ -46,7 +46,7 @@ Demo video: [docs/media/demo.mp4](docs/media/demo.mp4). Screenshots: [recall](do
   and the farthest is 247 files apart. In the second run, 10 of the 26 hits cross directories. The median pair is 7.5 files apart
   and the farthest is 247 files apart. Most hits are close pairs. A retrieval system would find many of these.
   I did not run one, so I make no claim against it.
-- In `w50_r3`, 1 of the 7 hits crosses directories; the median pair is 1 files apart and the farthest is 80 files apart.
+- In `w50_r3`, 1 of the 7 hits crosses directories; the median pair is 1 file apart and the farthest is 80 files apart.
 
 ## How Savant is used
 
