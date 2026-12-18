@@ -25,6 +25,7 @@ Demo video: [docs/media/demo.mp4](docs/media/demo.mp4). Screenshots: [recall](do
 
 - **The full 1.6M-token request found 18 of 36 on the first run and 26 of 36 on the second.** The prompt and
   the settings were identical. The spread is the model's own run-to-run variance. One run is not a score.
+  (Exact McNemar p = 0.06 on the 14 defects only one run found — consistent with chance.)
 - 15 defects were found in both runs, 3 only in the first, 11 only in the second, 7 in neither.
 - Precision is 1.00 and 0.93. Of the 28 reports in the second run, 26 matched a planted defect and 2 did not.
   I read both against the source. Each one names a real planted defect but cites the wrong path, so each is

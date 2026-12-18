@@ -1,4 +1,5 @@
 """Planting, packing, scoring and the spend ledger, on a small synthetic corpus (no Remnic checkout needed)."""
+import json
 import pathlib
 import sys
 import unittest
@@ -85,6 +86,23 @@ class Planting(unittest.TestCase):
         files["pkg/src/other.ts"] = 'function load(a: string, b: string) { return a + b; }\nexport const x = load("a", "b");\n'
         cand = [c for c in plant.candidates(files)["arity_mismatch"] if c["symbol"] == "load"][0]
         self.assertEqual({e["file"] for e in cand["evidence"]}, {f"pkg/src/user{i}.ts" for i in range(1, 5)})
+
+    def test_apply_never_changes_a_line_count_so_file_headers_leak_nothing(self):
+        edits = [
+            {"id": "a", "kind": "renamed_export", "file": "pkg/src/lib.ts", "symbol": "load", "line": 4},
+            {"id": "b", "kind": "dangling_import", "file": "pkg/src/user1.ts", "symbol": "load", "line": 1},
+            {"id": "c", "kind": "arity_mismatch", "file": "pkg/src/lib.ts", "symbol": "save", "line": 7},
+        ]
+        out = plant.apply(FILES, edits)
+        for path in FILES:
+            self.assertEqual(out[path].count("\n"), FILES[path].count("\n"), path)
+
+    def test_every_committed_plant_puts_its_evidence_in_another_file(self):
+        spec = json.loads((ROOT / "results" / "planted.json").read_text())
+        for e in spec["edits"]:
+            witnesses = {x["file"] for x in e.get("evidence", [])}
+            self.assertTrue(witnesses, e["id"])
+            self.assertNotIn(e["file"], witnesses, e["id"])
 
     def test_an_edit_that_does_not_apply_is_an_error_not_a_silent_skip(self):
         bad = {"id": "x", "kind": "renamed_export", "file": "pkg/src/lib.ts", "symbol": "nope", "line": 1}
@@ -217,6 +235,11 @@ class Overlap(unittest.TestCase):
         self.assertEqual(got[0]["found_only_in"], [["a"], ["d"]])
         self.assertEqual(got[0]["found_in_neither"], 2)
         self.assertEqual(got[0]["arms"], ["w100", "w100_r2"])
+
+    def test_mcnemar_is_exact_on_discordant_pairs(self):
+        # 3 found only in run 1, 11 only in run 2: 2 * P(X <= 3), X ~ Binomial(14, .5)
+        self.assertAlmostEqual(score.mcnemar_p(3, 11), 2 * (1 + 14 + 91 + 364) / 2 ** 14)
+        self.assertEqual(score.mcnemar_p(0, 0), 1.0)
 
     def test_a_single_completed_arm_makes_no_overlap(self):
         rows = [{"arm": "w100", "share": 1.0, "status": "completed", "found_ids": ["a"]}]

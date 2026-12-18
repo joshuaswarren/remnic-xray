@@ -67,6 +67,9 @@ def main() -> None:
                                    else "missed" if score.reachable(e, paths) else "out") for e in edits}
     ledger = spend.ledger()
     full = [r for r in done if r["share"] == 1.0]
+    two = score.overlaps(rows, len(edits))
+    mcnemar = next((o["mcnemar_p"] for o in two if o.get("mcnemar_p") is not None), None)
+    mcnemar_note = f" (exact McNemar p = {mcnemar:.2f})" if mcnemar is not None else ""
     both = " and ".join(str(r["found"]) for r in full)
     precisions = " and ".join(pct(r["precision"]) for r in full)
     first = done[0]
@@ -123,7 +126,7 @@ svg{{width:100%;height:auto}}.grid{{stroke:var(--rule)}}.ax{{font:11px ui-monosp
 <div><b>{first["found"]}/{first["planted"]}</b>found in the {first["input_tokens"]:,}-token window, which could show {first["reachable"]} of them</div>
 <div><b>${ledger["usd_at_list_price"]:.2f}</b>total spend, {ledger["calls"]} calls</div></div>
 <p><img src="https://joshuaswarren.github.io/remnic-xray/media/result.png" alt="Recall against input tokens for each window" style="max-width:100%;border:1px solid var(--rule)"></p>
-<p>Same prompt and settings, so the gap between the runs is the model's own variance. Counts are mechanical. A report hits a defect only when it names both an edited line and a line in another file that shows the disagreement. The edits are made by a script from a fixed seed, so the answer key exists before the model reads anything.</p>
+<p>Same prompt and settings, so the gap between the runs is the model's own variance{mcnemar_note}. Counts are mechanical. A report hits a defect only when it names both an edited line and a line in another file that shows the disagreement. The edits are made by a script from a fixed seed, so the answer key exists before the model reads anything.</p>
 <h2><span class="no">2</span>Recall by window</h2>
 {curve_svg(done)}
 <table><tr><th>window</th><th>files</th><th>input tokens</th><th>found</th><th>found / reachable</th><th>reports</th><th>precision</th></tr>{summary}</table>

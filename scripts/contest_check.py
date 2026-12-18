@@ -21,6 +21,8 @@ import sys
 import urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import run
+import score
 import spend
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -127,12 +129,30 @@ def check_claims() -> None:
                 fail("claims", f"README does not state the {o['arms'][i]}-only count: {len(ids)}")
         if f"{o['found_in_neither']} in neither" not in readme:
             fail("claims", f"README does not state the overlap miss count: {o['found_in_neither']} in neither")
+        if o.get("mcnemar_p") is not None and f"McNemar p = {o['mcnemar_p']:.2f}" not in readme:
+            fail("claims", f"README does not state the {o['arms']} McNemar p = {o['mcnemar_p']:.2f}")
     full = [r for r in scored["rows"] if r["status"] == "completed" and r["share"] == 1.0]
     for kind in full[0]["by_kind"] if full else {}:
         planted = full[0]["by_kind"][kind]["planted"]
         counts = " and ".join(str(r["by_kind"][kind]["found"]) for r in full) + f" of {planted}"
         if counts not in readme:
             fail("claims", f"README does not state {kind} found counts {counts}")
+
+
+def check_settings() -> None:
+    """Every scored arm ran the model and effort the README names, recorded in its own file."""
+    for name in score.ARMS:
+        path = ROOT / "results" / f"{name}.json"
+        if not path.exists():
+            continue
+        entry = json.loads(path.read_text())
+        if entry.get("model") != run.MODEL:
+            fail("settings", f"{name}.json ran {entry.get('model')}, not {run.MODEL}")
+        if entry.get("reasoning_effort") != run.EFFORT:
+            fail("settings", f"{name}.json ran effort {entry.get('reasoning_effort')}, not {run.EFFORT}")
+        for field in ("prompt_sha256", "paths", "share", "usage"):
+            if field not in entry:
+                fail("settings", f"{name}.json does not record {field}")
 
 
 def check_review() -> None:
@@ -167,6 +187,7 @@ def main() -> None:
     check_studio()
     check_claims()
     check_review()
+    check_settings()
     check_leaks()
     for line in failures:
         print("FAIL", line)

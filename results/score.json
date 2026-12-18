@@ -399,7 +399,8 @@
      "renamed_export-11"
     ]
    ],
-   "found_in_neither": 7
+   "found_in_neither": 7,
+   "mcnemar_p": 0.057373046875
   }
  ]
 }
