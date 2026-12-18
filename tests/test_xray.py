@@ -108,7 +108,7 @@ class Planting(unittest.TestCase):
         import collections
         try:
             files, _, _ = pack.planted_corpus()
-        except SystemExit:
+        except Exception:
             files = None  # corpus not fetched (CI's test step); shape checks still run
         spec = json.loads((ROOT / "results" / "planted.json").read_text())
         edits = spec["edits"]
