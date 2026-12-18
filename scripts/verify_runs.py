@@ -9,6 +9,10 @@ scripts/run.py sent — and fails if a recorded field drifts:
   paths          == the seeded window for that share
   prompt_sha256  == sha256 of the rebuilt prompt, for the current arms
 
+For every run whose prompt reproduces it also proves the prompt carried no answer key (no defect
+id, no "planted") and that the recorded input tokens are a plausible count of this prompt's bytes —
+a run file whose usage could not have come from this request fails.
+
 A file not named results/<arm>.json is an archived run (a superseded plan or a failed first call).
 Its window is still verified; its prompt sha is historical — it answered the question text of its
 day, which is no longer what pack.py builds — so a sha difference is reported, not failed. For the
@@ -35,6 +39,7 @@ failures: list[str] = []
 
 def main() -> None:
     files, planted, _ = pack.planted_corpus()
+    spec = json.loads((RESULTS / "planted.json").read_text())
     checked, archived = 0, 0
     for path in sorted(glob.glob(str(RESULTS / "*.json"))):
         name = pathlib.Path(path).name
@@ -55,6 +60,18 @@ def main() -> None:
         got = hashlib.sha256(prompt.encode()).hexdigest()
         if entry["prompt_sha256"] == got:
             checked += 1
+            for edit in spec["edits"]:
+                if edit["id"] in prompt:
+                    failures.append(f"{name}: answer key leaked — defect id {edit['id']} is in the prompt")
+            if "planted" in prompt:
+                failures.append(f"{name}: the word 'planted' is in the prompt")
+            usage = entry.get("usage") or {}
+            if usage.get("input_tokens"):
+                ratio = usage["input_tokens"] / len(prompt)
+                if not 0.25 <= ratio <= 0.33:
+                    failures.append(
+                        f"{name}: recorded {usage['input_tokens']:,} input tokens against a "
+                        f"{len(prompt):,}-byte prompt is a {ratio:.3f} tokens/byte — implausible")
         elif name == f"{arm}.json" and arm in score.ARMS:
             failures.append(f"{name}: prompt_sha256 {entry['prompt_sha256'][:12]} != rebuilt {got[:12]}")
         else:

@@ -120,6 +120,13 @@ def check_claims() -> None:
     on_disk = json.loads((ROOT / "results/spend.json").read_text())
     if on_disk != json.loads(json.dumps(ledger)):
         fail("claims", "results/spend.json is stale; run python3 scripts/spend.py --write")
+    spec = json.loads((ROOT / "results/planted.json").read_text())
+    rows = [score.score_arm(json.loads((ROOT / f"results/{arm}.json").read_text()), spec["edits"])
+            for arm in score.ARMS if (ROOT / f"results/{arm}.json").exists()]
+    expected = {"planted": len(spec["edits"]), "rows": rows,
+                "overlaps": score.overlaps(rows, len(spec["edits"]))}
+    if scored != expected:
+        fail("claims", "results/score.json is stale; run python3 scripts/score.py")
     for o in scored.get("overlaps", []):
         ordinal = ("first", "second", "third", "fourth")
         if f"{o['found_in_all']} defects were found in both runs" not in readme:
