@@ -3,7 +3,7 @@
 A planted-defect benchmark for long context, run on SubQ Savant over a real codebase.
 
 I took two packages of [Remnic](https://github.com/joshuaswarren/remnic) (MIT): `remnic-cli` and `bench`. That is
-363 TypeScript files, 137,591 lines, 5.6 MB. A script planted 36 defects in 36 different files. Each defect is
+363 TypeScript files, 137,591 lines, 4.8 MB. A script planted 36 defects in 36 different files. Each defect is
 only visible when you read two files together. I gave Savant the whole codebase in one request and asked it
 to find them. Then I gave it smaller random shares of the same codebase.
 
